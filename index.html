@@ -4,6 +4,26 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Feria de Emprendedores | Club Sud América Tolosa</title>
+
+  <!-- Favicon del Club Sud América -->
+<link rel="icon" type="image/png" href="img/suda.png" />
+<link rel="apple-touch-icon" href="img/suda.png" />
+
+<!-- Descripción y vista previa para WhatsApp / Redes sociales -->
+<meta name="description" content="Pizarra virtual de la Feria de Emprendedores del Club Sud América (Tolosa). Escaneá los QR, conocé cada emprendimiento y mirá sus últimas publicaciones. 21, 22 y 23 de diciembre de 16 a 20 hs." />
+
+<meta property="og:type" content="website" />
+<meta property="og:locale" content="es_AR" />
+<meta property="og:site_name" content="Club Sud América · Tolosa" />
+<meta property="og:title" content="Feria de Emprendedores en el SUDA | Pizarra Virtual" />
+<meta property="og:description" content="Escaneá los QR de los emprendimientos del SUDA, descubrí sus productos y mirá sus últimas publicaciones. 21, 22 y 23 de diciembre · 16 a 20 hs." />
+<meta property="og:image" content="img/flyer-suda.jpg" />
+
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Feria de Emprendedores en el SUDA | Pizarra Virtual" />
+<meta name="twitter:description" content="Escaneá los QR de los emprendimientos del SUDA, descubrí sus productos y mirá sus últimas publicaciones. 21, 22 y 23 de diciembre · 16 a 20 hs." />
+<meta name="twitter:image" content="img/flyer-suda.jpg" />
+
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -37,7 +57,7 @@
       color: #14221a;
     }
 
-    /* Configuración de impresión PDF en A3 apaisado */
+    /* Impresión en A3 apaisado */
     @page {
       size: A3 landscape;
       margin: 8mm;
@@ -56,14 +76,13 @@
 
       header {
         padding: 8px 16px !important;
-        border-radius: 0 !important;
-        margin-bottom: 10px !important;
+        margin-bottom: 8px !important;
       }
 
       .print-grid {
         display: grid !important;
         grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
-        gap: 10px !important;
+        gap: 8px !important;
       }
 
       .empre-card {
@@ -71,79 +90,140 @@
         page-break-inside: avoid;
         box-shadow: none !important;
         border: 1px solid #cbd5e1 !important;
+        padding: 8px !important;
       }
 
-      .qr-img {
-        width: 110px !important;
-        height: 110px !important;
+      .dual-box-img {
+        width: 82px !important;
+        height: 82px !important;
       }
-    }
-
-    .mini-slide {
-      transition: opacity 0.2s ease;
     }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
 
-  <!-- Barra superior de acciones -->
+  <!-- Barra superior -->
   <div class="no-print sticky top-0 z-30 bg-suda-dark text-white shadow-md">
-    <div class="max-w-[1600px] mx-auto px-4 py-2.5 flex flex-wrap items-center justify-between gap-3">
-      <div class="flex items-center gap-2 text-sm font-mono tracking-wide">
+    <div class="max-w-[1680px] mx-auto px-4 py-2.5 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-2 text-xs sm:text-sm font-mono tracking-wide">
         <i class="fa-solid fa-qrcode"></i>
-        <span>PIZARRA VIRTUAL · FERIA DE EMPRENDEDORES</span>
+        <span>PIZARRA VIRTUAL · FERIA DE EMPRENDEDORES SUDA</span>
       </div>
-      <button
-        onclick="window.print()"
-        class="inline-flex items-center gap-2 bg-white text-suda-dark hover:bg-suda-light font-bold text-sm px-4 py-2 rounded-lg shadow transition cursor-pointer"
-      >
-        <i class="fa-solid fa-print"></i>
-        Imprimir PDF en A3
-      </button>
+      <div class="flex items-center gap-2">
+        <a
+          href="#seccion-flyer"
+          class="inline-flex items-center gap-1.5 bg-white/15 hover:bg-white/25 text-white font-semibold text-xs sm:text-sm px-3 py-2 rounded-lg transition"
+        >
+          <i class="fa-regular fa-image"></i>
+          Ver Flyer
+        </a>
+        <button
+          type="button"
+          onclick="window.print()"
+          class="inline-flex items-center gap-2 bg-white text-suda-dark hover:bg-suda-light font-bold text-xs sm:text-sm px-4 py-2 rounded-lg shadow transition cursor-pointer"
+        >
+          <i class="fa-solid fa-print"></i>
+          Imprimir PDF en A3
+        </button>
+      </div>
     </div>
   </div>
 
-  <!-- Encabezado principal -->
+  <!-- Header con logo del club desde ./img/ -->
   <header class="bg-suda text-white shadow-sm">
-    <div class="max-w-[1600px] mx-auto px-4 py-6 flex flex-col md:flex-row items-center justify-between gap-6">
+    <div class="max-w-[1680px] mx-auto px-4 py-6 flex flex-col lg:flex-row items-center justify-between gap-6">
       <div class="flex items-center gap-4">
         <img
-          src="suda.png"
-          alt="Escudo Club Sud América"
-          class="w-16 h-16 md:w-20 md:h-20 object-contain bg-white rounded-xl p-1.5 shadow"
-          onerror="this.style.display='none'"
+          src="img/suda.png"
+          alt="Logo Club Sud América Tolosa"
+          class="w-20 h-20 md:w-24 md:h-24 object-contain bg-white rounded-2xl p-2 shadow shrink-0"
+          onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='suda.png';}else{this.style.display='none';}"
         />
         <div>
-          <p class="font-mono text-xs uppercase tracking-widest text-green-200">Club Social, Cultural, Deportivo y Fomento</p>
+          <p class="font-mono text-xs uppercase tracking-widest text-green-200">
+            Club Social, Cultural, Deportivo y Fomento · Tolosa
+          </p>
           <h1 class="text-2xl md:text-4xl font-extrabold leading-tight tracking-tight">
             Feria de Emprendedores <span class="text-green-200">en el SUDA</span>
           </h1>
           <p class="text-sm text-green-100 mt-1">
-            Escaneá el QR de cada emprendimiento para conocer sus productos y seguirlos en redes.
+            Escaneá el QR o mirá el logo y las últimas publicaciones de cada emprendimiento.
           </p>
         </div>
       </div>
 
-      <!-- Datos del flyer -->
+      <!-- Datos clave del flyer -->
       <div class="flex flex-wrap items-center gap-3 text-xs md:text-sm font-mono">
-        <div class="bg-white/15 backdrop-blur-sm px-3.5 py-2 rounded-lg flex items-center gap-2">
+        <div class="bg-white/15 px-3.5 py-2 rounded-lg flex items-center gap-2">
           <i class="fa-regular fa-calendar text-green-200"></i>
           <span>21, 22 y 23 de Diciembre</span>
         </div>
-        <div class="bg-white/15 backdrop-blur-sm px-3.5 py-2 rounded-lg flex items-center gap-2">
+        <div class="bg-white/15 px-3.5 py-2 rounded-lg flex items-center gap-2">
           <i class="fa-regular fa-clock text-green-200"></i>
           <span>16 a 20 hs</span>
         </div>
-        <div class="bg-white/15 backdrop-blur-sm px-3.5 py-2 rounded-lg flex items-center gap-2">
-          <i class="fa-solid fa-location-dot text-green-200"></i>
-          <span>Club Sud América · Tolosa</span>
+        <div class="bg-white/15 px-3.5 py-2 rounded-lg flex items-center gap-2">
+          <i class="fa-brands fa-whatsapp text-green-200"></i>
+          <span>221 591 6452</span>
         </div>
       </div>
     </div>
   </header>
 
-  <!-- Controles de búsqueda y filtro -->
-  <section class="no-print max-w-[1600px] w-full mx-auto px-4 pt-5 pb-2">
+  <!-- Flyer del club desde ./img/ -->
+  <section id="seccion-flyer" class="no-print max-w-[1680px] w-full mx-auto px-4 pt-5">
+    <div class="bg-white border border-gray-200 rounded-2xl p-4 shadow-sm flex flex-col md:flex-row items-center gap-6">
+      <div class="w-full md:w-64 shrink-0 bg-suda-light rounded-xl overflow-hidden border border-green-200 flex items-center justify-center">
+        <img
+          id="flyerImg"
+          src="img/flyer-suda.jpg"
+          alt="Flyer Feria de Emprendedores en el SUDA"
+          class="w-full max-h-80 object-contain cursor-pointer"
+          onclick="openFlyerModal(this.src)"
+          onerror="
+            if(!this.dataset.step){ this.dataset.step='1'; this.src='img/flyer.jpg'; }
+            else if(this.dataset.step==='1'){ this.dataset.step='2'; this.src='img/flyer.png'; }
+            else { this.parentElement.innerHTML='<div class=\'p-6 text-center text-xs font-mono text-gray-500\'>Colocá tu flyer en <strong>img/flyer-suda.jpg</strong></div>'; }
+          "
+        />
+      </div>
+
+      <div class="flex-1 space-y-2 text-center md:text-left">
+        <span class="inline-block font-mono text-[11px] uppercase tracking-wider bg-suda-light text-suda-dark font-bold px-2.5 py-1 rounded">
+          Convocatoria &amp; Evento
+        </span>
+        <h2 class="text-xl md:text-2xl font-extrabold text-gray-900">
+          Feria de Emprendedores en el SUDA — 21, 22 y 23 de Diciembre
+        </h2>
+        <p class="text-sm text-gray-600 leading-relaxed">
+          ¿Sos padre o madre colaborador de subcomisión o comisión directiva, profe o deportista del SUDA y tenés un emprendimiento?
+          Escribinos por WhatsApp al <strong>221 591 6452</strong> para sumarte. Horario de feria: <strong>16 a 20 hs</strong> en Club Sud América (Tolosa).
+        </p>
+        <div class="pt-1 flex flex-wrap justify-center md:justify-start gap-2">
+          <button
+            type="button"
+            onclick="const img=document.getElementById('flyerImg'); if(img && img.src) openFlyerModal(img.src);"
+            class="inline-flex items-center gap-1.5 bg-suda hover:bg-suda-dark text-white text-xs font-bold px-3.5 py-2 rounded-lg transition cursor-pointer"
+          >
+            <i class="fa-solid fa-up-right-and-down-left-from-center"></i>
+            Ampliar Flyer
+          </button>
+          <a
+            href="https://wa.me/5492215916452"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-1.5 bg-green-50 hover:bg-green-100 text-suda-dark border border-green-200 text-xs font-bold px-3.5 py-2 rounded-lg transition"
+          >
+            <i class="fa-brands fa-whatsapp"></i>
+            Consultar por WhatsApp
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Filtros y buscador -->
+  <section class="no-print max-w-[1680px] w-full mx-auto px-4 pt-4 pb-2">
     <div class="bg-white border border-gray-200 rounded-xl p-3 flex flex-col sm:flex-row items-center justify-between gap-3 shadow-sm">
       <div class="relative w-full sm:w-80">
         <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 text-sm"></i>
@@ -156,18 +236,22 @@
       </div>
 
       <div class="flex items-center gap-2 flex-wrap">
-        <button data-filter="todos" class="filter-btn bg-suda text-white px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer">Todos (<span id="countAll">0</span>)</button>
-        <button data-filter="Voley" class="filter-btn bg-gray-100 text-gray-700 hover:bg-suda-light px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer">Vóley</button>
-        <button data-filter="Patín" class="filter-btn bg-gray-100 text-gray-700 hover:bg-suda-light px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer">Patín</button>
+        <button data-filter="todos" class="filter-btn bg-suda text-white px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer">
+          Todos (<span id="countAll">0</span>)
+        </button>
+        <button data-filter="Voley" class="filter-btn bg-gray-100 text-gray-700 hover:bg-suda-light px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer">
+          Vóley
+        </button>
+        <button data-filter="Patín" class="filter-btn bg-gray-100 text-gray-700 hover:bg-suda-light px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer">
+          Patín
+        </button>
       </div>
     </div>
   </section>
 
-  <!-- Grilla principal (5 columnas en escritorio e impresión A3) -->
-  <main class="max-w-[1600px] w-full mx-auto px-4 py-5 flex-1">
-    <div id="grid" class="print-grid grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4">
-      <!-- Tarjetas generadas dinámicamente -->
-    </div>
+  <!-- Grilla de 5 columnas -->
+  <main class="max-w-[1680px] w-full mx-auto px-4 py-4 flex-1">
+    <div id="grid" class="print-grid grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4"></div>
     <p id="emptyState" class="hidden text-center text-gray-500 py-12 font-mono text-sm">
       No se encontraron emprendimientos con ese criterio.
     </p>
@@ -175,15 +259,36 @@
 
   <!-- Footer -->
   <footer class="bg-white border-t border-gray-200 mt-auto">
-    <div class="max-w-[1600px] mx-auto px-4 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-gray-500 font-mono">
+    <div class="max-w-[1680px] mx-auto px-4 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-gray-500 font-mono">
       <span>Club Sud América · Tolosa · Feria de Emprendedores 2026</span>
-      <span class="font-semibold text-suda-dark">Web creada por BLÖMS 2026</span>
+      <span class="font-bold text-suda-dark">Web creada por BLÖMS 2026</span>
     </div>
   </footer>
 
+  <!-- Modal para ampliar flyer -->
+  <div id="flyerModal" class="no-print fixed inset-0 z-50 bg-black/75 hidden items-center justify-center p-4" onclick="closeFlyerModal()">
+    <div class="bg-white rounded-2xl max-w-2xl w-full p-3 shadow-2xl relative" onclick="event.stopPropagation()">
+      <button
+        type="button"
+        onclick="closeFlyerModal()"
+        class="absolute top-3 right-3 w-8 h-8 rounded-full bg-gray-900/80 text-white flex items-center justify-center hover:bg-black cursor-pointer"
+        aria-label="Cerrar"
+      >
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <img id="flyerModalImg" src="" alt="Flyer ampliado" class="w-full max-h-[82vh] object-contain rounded-xl" />
+    </div>
+  </div>
+
   <script>
-    // Datos extraídos directamente de la planilla "QR Emprendimientos Suda"
-    // Podés agregar URLs de imágenes reales en el array "fotos" de cada emprendimiento.
+    /*
+      INSTRUCCIONES DE CARPETA ./img/:
+      - Logo del club: img/suda.png
+      - Flyer del club: img/flyer-suda.jpg (o img/flyer.jpg / img/flyer.png)
+      - Logos de cada emprendimiento: propiedad "logo" (ej: "img/lilas-marias.png")
+      - Últimas 3 publicaciones de cada IG en el minicarrusel: array "ultimas3" con hasta 3 objetos:
+        { img: "img/...", caption: "Título o epígrafe corto", postUrl: "https://www.instagram.com/p/..." }
+    */
     const emprendimientos = [
       {
         nombre: "LILAS MARIAS",
@@ -193,7 +298,12 @@
         deporte: "Voley",
         url: "https://www.instagram.com/lilas.marias/",
         handle: "@lilas.marias",
-        fotos: []
+        logo: "img/lilas-marias.png",
+        ultimas3: [
+          { img: "img/lilas-1.jpg", caption: "Última publicación #1", postUrl: "https://www.instagram.com/lilas.marias/" },
+          { img: "img/lilas-2.jpg", caption: "Última publicación #2", postUrl: "https://www.instagram.com/lilas.marias/" },
+          { img: "img/lilas-3.jpg", caption: "Última publicación #3", postUrl: "https://www.instagram.com/lilas.marias/" }
+        ]
       },
       {
         nombre: "TITINO",
@@ -203,7 +313,12 @@
         deporte: "Voley",
         url: "https://www.instagram.com/dolci_titino_?lqvp=MWZ2ZjQ2cmppcG5uMA==",
         handle: "@dolci_titino_",
-        fotos: []
+        logo: "img/titino.png",
+        ultimas3: [
+          { img: "img/titino-1.jpg", caption: "Última publicación #1", postUrl: "https://www.instagram.com/dolci_titino_?lqvp=MWZ2ZjQ2cmppcG5uMA==" },
+          { img: "img/titino-2.jpg", caption: "Última publicación #2", postUrl: "https://www.instagram.com/dolci_titino_?lqvp=MWZ2ZjQ2cmppcG5uMA==" },
+          { img: "img/titino-3.jpg", caption: "Última publicación #3", postUrl: "https://www.instagram.com/dolci_titino_?lqvp=MWZ2ZjQ2cmppcG5uMA==" }
+        ]
       },
       {
         nombre: "LUNARIA",
@@ -213,7 +328,12 @@
         deporte: "Voley",
         url: "https://www.instagram.com/lunariadeco.ar/",
         handle: "@lunariadeco.ar",
-        fotos: []
+        logo: "img/lunaria.png",
+        ultimas3: [
+          { img: "img/lunaria-1.jpg", caption: "Última publicación #1", postUrl: "https://www.instagram.com/lunariadeco.ar/" },
+          { img: "img/lunaria-2.jpg", caption: "Última publicación #2", postUrl: "https://www.instagram.com/lunariadeco.ar/" },
+          { img: "img/lunaria-3.jpg", caption: "Última publicación #3", postUrl: "https://www.instagram.com/lunariadeco.ar/" }
+        ]
       },
       {
         nombre: "MZ Nutrición",
@@ -223,7 +343,12 @@
         deporte: "Voley",
         url: "https://www.instagram.com/emezeta.nutricion/",
         handle: "@emezeta.nutricion",
-        fotos: []
+        logo: "img/mz-nutricion.png",
+        ultimas3: [
+          { img: "img/mz-1.jpg", caption: "Última publicación #1", postUrl: "https://www.instagram.com/emezeta.nutricion/" },
+          { img: "img/mz-2.jpg", caption: "Última publicación #2", postUrl: "https://www.instagram.com/emezeta.nutricion/" },
+          { img: "img/mz-3.jpg", caption: "Última publicación #3", postUrl: "https://www.instagram.com/emezeta.nutricion/" }
+        ]
       },
       {
         nombre: "Cuquita",
@@ -233,7 +358,12 @@
         deporte: "Patín",
         url: "https://www.instagram.com/cuquitasport?jplx=dDhscGhpZWJpODh6",
         handle: "@cuquitasport",
-        fotos: []
+        logo: "img/cuquita.png",
+        ultimas3: [
+          { img: "img/cuquita-1.jpg", caption: "Última publicación #1", postUrl: "https://www.instagram.com/cuquitasport?jplx=dDhscGhpZWJpODh6" },
+          { img: "img/cuquita-2.jpg", caption: "Última publicación #2", postUrl: "https://www.instagram.com/cuquitasport?jplx=dDhscGhpZWJpODh6" },
+          { img: "img/cuquita-3.jpg", caption: "Última publicación #3", postUrl: "https://www.instagram.com/cuquitasport?jplx=dDhscGhpZWJpODh6" }
+        ]
       },
       {
         nombre: "Somos Artemissa",
@@ -243,7 +373,12 @@
         deporte: "Voley",
         url: "https://www.instagram.com/somosartemissa/",
         handle: "@somosartemissa",
-        fotos: []
+        logo: "img/somos-artemissa.png",
+        ultimas3: [
+          { img: "img/artemissa-1.jpg", caption: "Última publicación #1", postUrl: "https://www.instagram.com/somosartemissa/" },
+          { img: "img/artemissa-2.jpg", caption: "Última publicación #2", postUrl: "https://www.instagram.com/somosartemissa/" },
+          { img: "img/artemissa-3.jpg", caption: "Última publicación #3", postUrl: "https://www.instagram.com/somosartemissa/" }
+        ]
       },
       {
         nombre: "Lo de García",
@@ -253,7 +388,12 @@
         deporte: "Voley",
         url: "https://www.instagram.com/lg_logarcia/",
         handle: "@lg_logarcia",
-        fotos: []
+        logo: "img/lo-de-garcia.png",
+        ultimas3: [
+          { img: "img/garcia-1.jpg", caption: "Última publicación #1", postUrl: "https://www.instagram.com/lg_logarcia/" },
+          { img: "img/garcia-2.jpg", caption: "Última publicación #2", postUrl: "https://www.instagram.com/lg_logarcia/" },
+          { img: "img/garcia-3.jpg", caption: "Última publicación #3", postUrl: "https://www.instagram.com/lg_logarcia/" }
+        ]
       },
       {
         nombre: "Tizano",
@@ -263,7 +403,12 @@
         deporte: "Voley",
         url: "https://www.instagram.com/p/Dgi9KJNgrBi/?avpt=MXZxeTJlbG9sZzg3eQ==",
         handle: "Ver publicación IG",
-        fotos: []
+        logo: "img/tizano.png",
+        ultimas3: [
+          { img: "img/tizano-1.jpg", caption: "Última publicación #1", postUrl: "https://www.instagram.com/p/Dgi9KJNgrBi/?avpt=MXZxeTJlbG9sZzg3eQ==" },
+          { img: "img/tizano-2.jpg", caption: "Última publicación #2", postUrl: "https://www.instagram.com/p/Dgi9KJNgrBi/?avpt=MXZxeTJlbG9sZzg3eQ==" },
+          { img: "img/tizano-3.jpg", caption: "Última publicación #3", postUrl: "https://www.instagram.com/p/Dgi9KJNgrBi/?avpt=MXZxeTJlbG9sZzg3eQ==" }
+        ]
       },
       {
         nombre: "Soy Gabita Essen",
@@ -273,7 +418,12 @@
         deporte: "Voley",
         url: "https://www.instagram.com/soygabita.essen?cnvx=MXZ4emR2cG13Z2hmMA%3D%3D&utm_source=qr",
         handle: "@soygabita.essen",
-        fotos: []
+        logo: "img/soy-gabita-essen.png",
+        ultimas3: [
+          { img: "img/gabita-1.jpg", caption: "Última publicación #1", postUrl: "https://www.instagram.com/soygabita.essen?cnvx=MXZ4emR2cG13Z2hmMA%3D%3D&utm_source=qr" },
+          { img: "img/gabita-2.jpg", caption: "Última publicación #2", postUrl: "https://www.instagram.com/soygabita.essen?cnvx=MXZ4emR2cG13Z2hmMA%3D%3D&utm_source=qr" },
+          { img: "img/gabita-3.jpg", caption: "Última publicación #3", postUrl: "https://www.instagram.com/soygabita.essen?cnvx=MXZ4emR2cG13Z2hmMA%3D%3D&utm_source=qr" }
+        ]
       },
       {
         nombre: "Eclatshoes",
@@ -283,7 +433,12 @@
         deporte: "Voley",
         url: "https://www.instagram.com/eclatshoes_?knvt=cHpoeTNtcjRtbDM0",
         handle: "@eclatshoes_",
-        fotos: []
+        logo: "img/eclatshoes.png",
+        ultimas3: [
+          { img: "img/eclat-1.jpg", caption: "Última publicación #1", postUrl: "https://www.instagram.com/eclatshoes_?knvt=cHpoeTNtcjRtbDM0" },
+          { img: "img/eclat-2.jpg", caption: "Última publicación #2", postUrl: "https://www.instagram.com/eclatshoes_?knvt=cHpoeTNtcjRtbDM0" },
+          { img: "img/eclat-3.jpg", caption: "Última publicación #3", postUrl: "https://www.instagram.com/eclatshoes_?knvt=cHpoeTNtcjRtbDM0" }
+        ]
       },
       {
         nombre: "Como antes",
@@ -293,7 +448,12 @@
         deporte: "Voley",
         url: "https://www.instagram.com/comoantes115?cnvx=bzhhMXU5cjA5MGFh",
         handle: "@comoantes115",
-        fotos: []
+        logo: "img/como-antes.png",
+        ultimas3: [
+          { img: "img/comoantes-1.jpg", caption: "Última publicación #1", postUrl: "https://www.instagram.com/comoantes115?cnvx=bzhhMXU5cjA5MGFh" },
+          { img: "img/comoantes-2.jpg", caption: "Última publicación #2", postUrl: "https://www.instagram.com/comoantes115?cnvx=bzhhMXU5cjA5MGFh" },
+          { img: "img/comoantes-3.jpg", caption: "Última publicación #3", postUrl: "https://www.instagram.com/comoantes115?cnvx=bzhhMXU5cjA5MGFh" }
+        ]
       },
       {
         nombre: "Rincón de Cuentos",
@@ -303,7 +463,12 @@
         deporte: "Voley",
         url: "https://www.instagram.com/rincondecuentos2020?evlk=MTA2Ymh4NGM2eXR4ag==",
         handle: "@rincondecuentos2020",
-        fotos: []
+        logo: "img/rincon-de-cuentos.png",
+        ultimas3: [
+          { img: "img/cuentos-1.jpg", caption: "Última publicación #1", postUrl: "https://www.instagram.com/rincondecuentos2020?evlk=MTA2Ymh4NGM2eXR4ag==" },
+          { img: "img/cuentos-2.jpg", caption: "Última publicación #2", postUrl: "https://www.instagram.com/rincondecuentos2020?evlk=MTA2Ymh4NGM2eXR4ag==" },
+          { img: "img/cuentos-3.jpg", caption: "Última publicación #3", postUrl: "https://www.instagram.com/rincondecuentos2020?evlk=MTA2Ymh4NGM2eXR4ag==" }
+        ]
       },
       {
         nombre: "Plantines de Palta",
@@ -313,7 +478,12 @@
         deporte: "Voley",
         url: "https://drive.google.com/file/d/1CPr6AA93JMJRs2u7Yeh80fAepSAhSys6/view?usp=drive_link",
         handle: "Ver catálogo (Drive)",
-        fotos: []
+        logo: "img/plantines-de-palta.png",
+        ultimas3: [
+          { img: "img/plantines-1.jpg", caption: "Publicación / Novedad #1", postUrl: "https://drive.google.com/file/d/1CPr6AA93JMJRs2u7Yeh80fAepSAhSys6/view?usp=drive_link" },
+          { img: "img/plantines-2.jpg", caption: "Publicación / Novedad #2", postUrl: "https://drive.google.com/file/d/1CPr6AA93JMJRs2u7Yeh80fAepSAhSys6/view?usp=drive_link" },
+          { img: "img/plantines-3.jpg", caption: "Publicación / Novedad #3", postUrl: "https://drive.google.com/file/d/1CPr6AA93JMJRs2u7Yeh80fAepSAhSys6/view?usp=drive_link" }
+        ]
       },
       {
         nombre: "Paltas",
@@ -323,7 +493,12 @@
         deporte: "Voley",
         url: "https://drive.google.com/file/d/1cKSc2YyoEWkbFu8UUPwVB6wQnjSVuqL7/view?usp=drive_link",
         handle: "Ver catálogo (Drive)",
-        fotos: []
+        logo: "img/paltas.png",
+        ultimas3: [
+          { img: "img/paltas-1.jpg", caption: "Publicación / Novedad #1", postUrl: "https://drive.google.com/file/d/1cKSc2YyoEWkbFu8UUPwVB6wQnjSVuqL7/view?usp=drive_link" },
+          { img: "img/paltas-2.jpg", caption: "Publicación / Novedad #2", postUrl: "https://drive.google.com/file/d/1cKSc2YyoEWkbFu8UUPwVB6wQnjSVuqL7/view?usp=drive_link" },
+          { img: "img/paltas-3.jpg", caption: "Publicación / Novedad #3", postUrl: "https://drive.google.com/file/d/1cKSc2YyoEWkbFu8UUPwVB6wQnjSVuqL7/view?usp=drive_link" }
+        ]
       },
       {
         nombre: "kukis",
@@ -333,7 +508,12 @@
         deporte: "Voley",
         url: "https://www.instagram.com/cookieslaplata__?bqrl=MTJpYWxsbW9rNGF2bw%3D%3D&utm_source=qr",
         handle: "@cookieslaplata__",
-        fotos: []
+        logo: "img/kukis.png",
+        ultimas3: [
+          { img: "img/kukis-1.jpg", caption: "Última publicación #1", postUrl: "https://www.instagram.com/cookieslaplata__?bqrl=MTJpYWxsbW9rNGF2bw%3D%3D&utm_source=qr" },
+          { img: "img/kukis-2.jpg", caption: "Última publicación #2", postUrl: "https://www.instagram.com/cookieslaplata__?bqrl=MTJpYWxsbW9rNGF2bw%3D%3D&utm_source=qr" },
+          { img: "img/kukis-3.jpg", caption: "Última publicación #3", postUrl: "https://www.instagram.com/cookieslaplata__?bqrl=MTJpYWxsbW9rNGF2bw%3D%3D&utm_source=qr" }
+        ]
       },
       {
         nombre: "Abrigos de Sol",
@@ -343,7 +523,12 @@
         deporte: "Voley",
         url: "https://www.instagram.com/abrigosdesol?bqrl=aGhjcjR2dDM3NTl6",
         handle: "@abrigosdesol",
-        fotos: []
+        logo: "img/abrigos-de-sol.png",
+        ultimas3: [
+          { img: "img/abrigos-1.jpg", caption: "Última publicación #1", postUrl: "https://www.instagram.com/abrigosdesol?bqrl=aGhjcjR2dDM3NTl6" },
+          { img: "img/abrigos-2.jpg", caption: "Última publicación #2", postUrl: "https://www.instagram.com/abrigosdesol?bqrl=aGhjcjR2dDM3NTl6" },
+          { img: "img/abrigos-3.jpg", caption: "Última publicación #3", postUrl: "https://www.instagram.com/abrigosdesol?bqrl=aGhjcjR2dDM3NTl6" }
+        ]
       },
       {
         nombre: "Anita Hilos",
@@ -353,7 +538,12 @@
         deporte: "Voley",
         url: "https://www.instagram.com/anitahilos?jplx=cTVmcjcyc3U5ZXhm&utm_source=qr",
         handle: "@anitahilos",
-        fotos: []
+        logo: "img/anita-hilos.png",
+        ultimas3: [
+          { img: "img/anita-1.jpg", caption: "Última publicación #1", postUrl: "https://www.instagram.com/anitahilos?jplx=cTVmcjcyc3U5ZXhm&utm_source=qr" },
+          { img: "img/anita-2.jpg", caption: "Última publicación #2", postUrl: "https://www.instagram.com/anitahilos?jplx=cTVmcjcyc3U5ZXhm&utm_source=qr" },
+          { img: "img/anita-3.jpg", caption: "Última publicación #3", postUrl: "https://www.instagram.com/anitahilos?jplx=cTVmcjcyc3U5ZXhm&utm_source=qr" }
+        ]
       },
       {
         nombre: "Vita",
@@ -363,7 +553,12 @@
         deporte: "Voley",
         url: "https://www.instagram.com/ind.vitaok?lqvp=MWN3Ynk2eXp4a3l3ZQ%3D%3D&utm_source=qr",
         handle: "@ind.vitaok",
-        fotos: []
+        logo: "img/vita.png",
+        ultimas3: [
+          { img: "img/vita-1.jpg", caption: "Última publicación #1", postUrl: "https://www.instagram.com/ind.vitaok?lqvp=MWN3Ynk2eXp4a3l3ZQ%3D%3D&utm_source=qr" },
+          { img: "img/vita-2.jpg", caption: "Última publicación #2", postUrl: "https://www.instagram.com/ind.vitaok?lqvp=MWN3Ynk2eXp4a3l3ZQ%3D%3D&utm_source=qr" },
+          { img: "img/vita-3.jpg", caption: "Última publicación #3", postUrl: "https://www.instagram.com/ind.vitaok?lqvp=MWN3Ynk2eXp4a3l3ZQ%3D%3D&utm_source=qr" }
+        ]
       },
       {
         nombre: "Las Chulas",
@@ -373,7 +568,12 @@
         deporte: "Voley y Patín",
         url: "https://www.instagram.com/laschulasweb?lqvp=MTEyZ3oyYjJiNXhpOQ==",
         handle: "@laschulasweb",
-        fotos: []
+        logo: "img/las-chulas.png",
+        ultimas3: [
+          { img: "img/laschulas-1.jpg", caption: "Última publicación #1", postUrl: "https://www.instagram.com/laschulasweb?lqvp=MTEyZ3oyYjJiNXhpOQ==" },
+          { img: "img/laschulas-2.jpg", caption: "Última publicación #2", postUrl: "https://www.instagram.com/laschulasweb?lqvp=MTEyZ3oyYjJiNXhpOQ==" },
+          { img: "img/laschulas-3.jpg", caption: "Última publicación #3", postUrl: "https://www.instagram.com/laschulasweb?lqvp=MTEyZ3oyYjJiNXhpOQ==" }
+        ]
       }
     ];
 
@@ -386,74 +586,111 @@
     countAll.textContent = emprendimientos.length;
 
     let currentFilter = 'todos';
+    const slideIndexes = {};
+
+    function openFlyerModal(src) {
+      const modal = document.getElementById('flyerModal');
+      const modalImg = document.getElementById('flyerModalImg');
+      modalImg.src = src;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeFlyerModal() {
+      const modal = document.getElementById('flyerModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
 
     function getQrUrl(targetUrl) {
-      return `https://api.qrserver.com/v1/create-qr-code/?size=220x220&margin=6&data=${encodeURIComponent(targetUrl)}`;
+      return `https://api.qrserver.com/v1/create-qr-code/?size=240x240&margin=6&data=${encodeURIComponent(targetUrl)}`;
     }
 
-    function isInstagram(url) {
-      return url.includes('instagram.com');
-    }
-
-    function buildCarouselHTML(item, idx) {
-      const hasPhotos = item.fotos && item.fotos.length > 0;
-      const slides = hasPhotos
-        ? item.fotos.map((src, i) => `
-            <div class="mini-slide ${i === 0 ? '' : 'hidden'} w-full h-24 bg-gray-100 rounded-md overflow-hidden">
-              <img src="${src}" alt="${item.nombre} foto ${i + 1}" class="w-full h-full object-cover" />
-            </div>
-          `).join('')
-        : [
-            { icon: 'fa-instagram', brand: true, label: 'Ver últimas publicaciones' },
-            { icon: 'fa-bag-shopping', brand: false, label: item.tema },
-            { icon: 'fa-heart', brand: false, label: `Apoyá a ${item.nombre}` }
-          ].map((s, i) => `
-            <a href="${item.url}" target="_blank" rel="noopener noreferrer"
-               class="mini-slide ${i === 0 ? 'flex' : 'hidden'} w-full h-20 rounded-md bg-gradient-to-br from-suda-light to-white border border-green-100 flex-col items-center justify-center text-center px-2 hover:border-suda transition">
-              <i class="${s.brand ? 'fa-brands' : 'fa-solid'} ${s.icon} text-suda text-lg mb-1"></i>
-              <span class="text-[11px] font-medium text-gray-700 line-clamp-2">${s.label}</span>
+    function buildMiniCarouselHTML(item, idx) {
+      const posts = (item.ultimas3 || []).slice(0, 3);
+      const slidesHTML = posts.map((post, sIdx) => {
+        const link = post.postUrl || item.url;
+        return `
+          <div class="mini-slide ${sIdx === 0 ? '' : 'hidden'} relative rounded-lg overflow-hidden border border-gray-200 bg-suda-light h-24">
+            <img
+              src="${post.img}"
+              alt="${item.nombre} - ${post.caption || 'Publicación ' + (sIdx + 1)}"
+              class="w-full h-full object-cover"
+              onerror="
+                this.style.display='none';
+                const fb = this.nextElementSibling;
+                if(fb) fb.classList.remove('hidden');
+              "
+            />
+            <a
+              href="${link}"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="hidden w-full h-full flex flex-col items-center justify-center p-2 text-center bg-gradient-to-br from-suda-light to-white hover:bg-green-50 transition"
+            >
+              <i class="fa-brands fa-instagram text-pink-600 text-base mb-1"></i>
+              <span class="text-[11px] font-semibold text-gray-700 leading-tight">${post.caption || 'Post ' + (sIdx + 1)}</span>
+              <span class="text-[10px] font-mono text-suda mt-0.5">Abrir IG ↗</span>
             </a>
-          `).join('');
+            <a
+              href="${link}"
+              target="_blank"
+              rel="noopener noreferrer"
+              title="Ver publicación en Instagram"
+              class="absolute bottom-1 right-1 bg-black/70 hover:bg-black text-white text-[10px] font-mono px-1.5 py-0.5 rounded"
+            >
+              IG ↗
+            </a>
+          </div>
+        `;
+      }).join('');
 
       return `
-        <div class="no-print mt-3 pt-3 border-t border-gray-100" data-carousel="${idx}">
+        <div class="no-print mt-3 pt-2.5 border-t border-gray-100" data-carousel="${idx}">
           <div class="flex items-center justify-between mb-1.5">
-            <span class="text-[10px] font-mono uppercase tracking-wider text-gray-400 flex items-center gap-1">
-              <i class="${isInstagram(item.url) ? 'fa-brands fa-instagram text-pink-600' : 'fa-brands fa-google-drive text-suda'}"></i>
-              Mini feed
+            <span class="text-[10px] font-mono uppercase tracking-wider text-gray-500 flex items-center gap-1">
+              <i class="fa-brands fa-instagram text-pink-600"></i>
+              Últimas 3 (<span class="slide-counter">1/3</span>)
             </span>
             <div class="flex items-center gap-1">
-              <button type="button" onclick="moveSlide(${idx}, -1)" class="w-5 h-5 rounded bg-gray-100 hover:bg-suda hover:text-white text-gray-600 text-xs flex items-center justify-center cursor-pointer" title="Anterior">‹</button>
-              <button type="button" onclick="moveSlide(${idx}, 1)" class="w-5 h-5 rounded bg-gray-100 hover:bg-suda hover:text-white text-gray-600 text-xs flex items-center justify-center cursor-pointer" title="Siguiente">›</button>
+              <button
+                type="button"
+                onclick="moveSlide(${idx}, -1)"
+                class="w-6 h-6 rounded bg-gray-100 hover:bg-suda hover:text-white text-gray-700 text-xs font-bold flex items-center justify-center cursor-pointer transition"
+                title="Anterior"
+              >‹</button>
+              <button
+                type="button"
+                onclick="moveSlide(${idx}, 1)"
+                class="w-6 h-6 rounded bg-gray-100 hover:bg-suda hover:text-white text-gray-700 text-xs font-bold flex items-center justify-center cursor-pointer transition"
+                title="Siguiente"
+              >›</button>
             </div>
           </div>
           <div class="slides-container">
-            ${slides}
+            ${slidesHTML}
           </div>
         </div>
       `;
     }
 
-    const slideIndexes = {};
     window.moveSlide = function (carouselIdx, delta) {
-      const container = document.querySelector(`[data-carousel="${carouselIdx}"] .slides-container`);
-      if (!container) return;
-      const slides = container.querySelectorAll('.mini-slide');
-      if (slides.length <= 1) return;
+      const wrapper = document.querySelector(`[data-carousel="${carouselIdx}"]`);
+      if (!wrapper) return;
+      const slides = wrapper.querySelectorAll('.mini-slide');
+      if (slides.length === 0) return;
 
       const current = slideIndexes[carouselIdx] || 0;
       const next = (current + delta + slides.length) % slides.length;
       slideIndexes[carouselIdx] = next;
 
       slides.forEach((el, i) => {
-        if (i === next) {
-          el.classList.remove('hidden');
-          if (!el.querySelector('img')) el.classList.add('flex');
-        } else {
-          el.classList.add('hidden');
-          el.classList.remove('flex');
-        }
+        if (i === next) el.classList.remove('hidden');
+        else el.classList.add('hidden');
       });
+
+      const counter = wrapper.querySelector('.slide-counter');
+      if (counter) counter.textContent = `${next + 1}/${slides.length}`;
     };
 
     function renderCards() {
@@ -482,40 +719,60 @@
       grid.innerHTML = filtered
         .map((item, idx) => `
           <article class="empre-card bg-white rounded-xl border border-gray-200 shadow-sm hover:shadow-md transition flex flex-col p-3.5">
-            <!-- Encabezado de tarjeta -->
-            <div class="flex items-start justify-between gap-2 mb-2">
-              <div class="min-w-0">
-                <span class="inline-block font-mono text-[10px] uppercase font-semibold px-2 py-0.5 rounded bg-suda-light text-suda-dark mb-1">
-                  ${item.deporte}
-                </span>
-                <h2 class="text-base font-extrabold text-gray-900 leading-snug truncate" title="${item.nombre}">
-                  ${item.nombre}
-                </h2>
-              </div>
+            <!-- Encabezado -->
+            <div class="mb-2">
+              <span class="inline-block font-mono text-[10px] uppercase font-semibold px-2 py-0.5 rounded bg-suda-light text-suda-dark mb-1">
+                ${item.deporte}
+              </span>
+              <h2 class="text-base font-extrabold text-gray-900 leading-snug truncate" title="${item.nombre}">
+                ${item.nombre}
+              </h2>
             </div>
 
-            <!-- Rubro -->
+            <!-- Info / Rubro -->
             <p class="text-xs text-gray-600 mb-3 min-h-[32px] leading-snug">
               ${item.tema}
             </p>
 
-            <!-- QR -->
-            <a
-              href="${item.url}"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="mx-auto mb-3 p-2 bg-white border border-gray-200 rounded-lg hover:border-suda transition block"
-              title="Abrir ${item.nombre}"
-            >
-              <img
-                src="${getQrUrl(item.url)}"
-                alt="QR de ${item.nombre}"
-                class="qr-img w-36 h-36 object-contain"
-                loading="lazy"
-              />
-            </a>
+            <!-- QR y Logo al lado con el mismo tamaño -->
+            <div class="grid grid-cols-2 gap-2 mb-2.5">
+              <a
+                href="${item.url}"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="aspect-square p-1.5 bg-white border border-gray-200 rounded-lg hover:border-suda transition flex items-center justify-center"
+                title="Escanear QR de ${item.nombre}"
+              >
+                <img
+                  src="${getQrUrl(item.url)}"
+                  alt="QR de ${item.nombre}"
+                  class="dual-box-img w-full h-full object-contain"
+                  loading="lazy"
+                />
+              </a>
 
-            <!-- Enlace directo -->
+              <div
+                class="aspect-square p-1.5 bg-gray-50 border border-gray-200 rounded-lg flex items-center justify-center overflow-hidden"
+                title="Logo de ${item.nombre}"
+              >
+                <img
+                  src="${item.logo}"
+                  alt="Logo de ${item.nombre}"
+                  class="dual-box-img w-full h-full object-contain"
+                  loading="lazy"
+                  onerror="
+                    this.style.display='none';
+                    const fb = this.nextElementSibling;
+                    if(fb) fb.classList.remove('hidden');
+                  "
+                />
+                <span class="hidden text-[10px] font-mono text-gray-400 text-center leading-tight px-1">
+                  Logo<br/>${item.nombre}
+                </span>
+              </div>
+            </div>
+
+            <!-- Enlace de Instagram -->
             <a
               href="${item.url}"
               target="_blank"
@@ -525,14 +782,14 @@
               ${item.handle}
             </a>
 
-            <!-- Info del responsable / club -->
+            <!-- Responsable y vínculo SUDA -->
             <div class="text-[11px] text-gray-500 bg-gray-50 rounded-lg p-2 space-y-0.5 mt-auto">
               <p class="truncate"><strong class="text-gray-700">Resp.:</strong> ${item.responsable}</p>
               <p class="truncate"><strong class="text-gray-700">SUDA:</strong> ${item.suda}</p>
             </div>
 
-            <!-- Mini carrusel Instagram -->
-            ${buildCarouselHTML(item, idx)}
+            <!-- Minicarrusel con las últimas 3 publicaciones -->
+            ${buildMiniCarouselHTML(item, idx)}
           </article>
         `)
         .join('');
