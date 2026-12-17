@@ -906,5 +906,35 @@
     searchInput.addEventListener('input', renderCards);
     renderCards();
   </script>
+
+  <script>
+  (async function initContadorVisitas() {
+    const el = document.getElementById('visitasNumero');
+    if (!el) return;
+
+    // Clave única para este proyecto (podés cambiarla si publicás otra pizarra)
+    const namespace = 'feria-emprendedores-suda-tolosa-2026';
+    const key = 'visitas-totales';
+    const localKey = `fallback_visitas_${namespace}_${key}`;
+
+    // Respaldo local por si no hay conexión o el servicio externo falla
+    const localCount = (parseInt(localStorage.getItem(localKey) || '0', 10) || 0) + 1;
+    localStorage.setItem(localKey, String(localCount));
+
+    try {
+      const res = await fetch(`https://api.counterapi.dev/v1/${encodeURIComponent(namespace)}/${encodeURIComponent(key)}/up`, {
+        method: 'GET',
+        cache: 'no-store'
+      });
+      if (!res.ok) throw new Error('Respuesta no OK');
+      const data = await res.json();
+      const total = typeof data.count === 'number' ? data.count : localCount;
+      el.textContent = total.toLocaleString('es-AR');
+    } catch (err) {
+      el.textContent = localCount.toLocaleString('es-AR');
+    }
+  })();
+</script>
+
 </body>
 </html>
