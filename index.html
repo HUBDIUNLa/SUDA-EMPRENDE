@@ -699,50 +699,50 @@
     }
 
     function buildMiniCarouselHTML(item, idx) {
-      const posts = (item.ultimas3 || []).slice(0, 3);
-      const slidesHTML = posts.map((post, sIdx) => {
-        const link = post.postUrl || item.url;
-        return `
-          <div class="mini-slide ${sIdx === 0 ? '' : 'hidden'} relative rounded-lg overflow-hidden border border-gray-200 bg-suda-light h-24">
-            <img
-              src="${post.img}"
-              alt="${item.nombre} - ${post.caption || 'Publicación ' + (sIdx + 1)}"
-              class="w-full h-full object-cover"
-              onerror="
-                this.style.display='none';
-                const fb = this.nextElementSibling;
-                if(fb) fb.classList.remove('hidden');
-              "
-            />
-            <a
-              href="${link}"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="hidden w-full h-full flex flex-col items-center justify-center p-2 text-center bg-gradient-to-br from-suda-light to-white hover:bg-green-50 transition"
-            >
-              <i class="fa-brands fa-instagram text-pink-600 text-base mb-1"></i>
-              <span class="text-[11px] font-semibold text-gray-700 leading-tight">${post.caption || 'Post ' + (sIdx + 1)}</span>
-              <span class="text-[10px] font-mono text-suda mt-0.5">Abrir IG ↗</span>
-            </a>
-            <a
-              href="${link}"
-              target="_blank"
-              rel="noopener noreferrer"
-              title="Ver publicación en Instagram"
-              class="absolute bottom-1 right-1 bg-black/70 hover:bg-black text-white text-[10px] font-mono px-1.5 py-0.5 rounded"
-            >
-              IG ↗
-            </a>
-          </div>
-        `;
-      }).join('');
+      const slides = [
+        {
+          badge: "INSTAGRAM EN VIVO",
+          texto: `Abrir el perfil de ${item.handle} para ver sus últimas publicaciones`,
+          cta: "Ir a Instagram"
+        },
+        {
+          badge: "FERIA SUDA",
+          texto: `${item.nombre} · ${item.tema}`,
+          cta: "Ver novedades"
+        },
+        {
+          badge: "COMUNIDAD",
+          texto: `${item.responsable} (${item.suda})`,
+          cta: "Abrir enlace"
+        }
+      ];
+
+      const slidesHTML = slides.map((s, sIdx) => `
+        <a
+          href="${item.url}"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="mini-slide ${sIdx === 0 ? 'flex' : 'hidden'} w-full h-24 rounded-lg bg-gradient-to-br from-suda-light to-white border border-green-200 hover:border-suda flex-col items-center justify-center text-center px-2.5 transition group"
+        >
+          <span class="text-[9px] font-mono uppercase tracking-wider text-suda-dark font-bold mb-1">
+            ${s.badge}
+          </span>
+          <span class="text-[11px] font-semibold text-gray-800 leading-tight line-clamp-2">
+            ${s.texto}
+          </span>
+          <span class="mt-1.5 inline-flex items-center gap-1 text-[10px] font-mono font-bold text-suda group-hover:underline">
+            <i class="fa-brands fa-instagram text-pink-600"></i>
+            ${s.cta} ↗
+          </span>
+        </a>
+      `).join('');
 
       return `
         <div class="no-print mt-3 pt-2.5 border-t border-gray-100" data-carousel="${idx}">
           <div class="flex items-center justify-between mb-1.5">
             <span class="text-[10px] font-mono uppercase tracking-wider text-gray-500 flex items-center gap-1">
               <i class="fa-brands fa-instagram text-pink-600"></i>
-              Últimas 3 (<span class="slide-counter">1/3</span>)
+              Acceso IG (<span class="slide-counter">1/3</span>)
             </span>
             <div class="flex items-center gap-1">
               <button
@@ -765,6 +765,8 @@
         </div>
       `;
     }
+
+   
 
     window.moveSlide = function (carouselIdx, delta) {
       const wrapper = document.querySelector(`[data-carousel="${carouselIdx}"]`);
