@@ -6,24 +6,24 @@
   <title>Feria de Emprendedores | Club Sud América Tolosa</title>
 
   <!-- Favicon del Club Sud América -->
-  <link rel="icon" type="image/png" href="img/suda-favicon.ico" />
-  <link rel="apple-touch-icon" href="img/suda-favicon.ico" />
+<link rel="icon" type="image/png" href="img/suda-favicon.ico" />
+<link rel="apple-touch-icon" href="img/suda-favicon.ico" />
 
-  <!-- Descripción y vista previa para WhatsApp / Redes sociales -->
-  <meta name="description" content="Pizarra virtual de la Feria de Emprendedores del Club Sud América (Tolosa). Escaneá los QR, conocé cada emprendimiento y mirá sus últimas publicaciones. 21, 22 y 23 de diciembre de 16 a 20 hs." />
+<!-- Descripción y vista previa para WhatsApp / Redes sociales -->
+<meta name="description" content="Pizarra virtual de la Feria de Emprendedores del Club Sud América (Tolosa). Escaneá los QR, conocé cada emprendimiento y mirá sus últimas publicaciones. 21, 22 y 23 de diciembre de 16 a 20 hs." />
 
-  <meta property="og:type" content="website" />
-  <meta property="og:locale" content="es_AR" />
-  <meta property="og:site_name" content="Club Sud América · Tolosa" />
-  <meta property="og:url" content="https://hubdiunla.github.io/SUDA-EMPRENDE/">
-  <meta property="og:title" content="Emprendedores en el SUDA | Pizarra Virtual" />
-  <meta property="og:description" content="Escaneá los QR de los emprendimientos del SUDA, descubrí sus productos y mirá sus últimas publicaciones. 21, 22 y 23 de diciembre · 16 a 20 hs." />
-  <meta property="og:image" content="https://hubdiunla.github.io/SUDA-EMPRENDE/img/suda favicon.png">
+<meta property="og:type" content="website" />
+<meta property="og:locale" content="es_AR" />
+<meta property="og:site_name" content="Club Sud América · Tolosa" />
+<meta property="og:url" content="https://hubdiunla.github.io/SUDA-EMPRENDE/">
+<meta property="og:title" content="Emprendedores en el SUDA | Pizarra Virtual" />
+<meta property="og:description" content="Escaneá los QR de los emprendimientos del SUDA, descubrí sus productos y mirá sus últimas publicaciones. 21, 22 y 23 de diciembre · 16 a 20 hs." />
+<meta property="og:image" content="https://hubdiunla.github.io/SUDA-EMPRENDE/img/suda favicon.png">
 
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Emprendedores en el SUDA | Pizarra Virtual" />
-  <meta name="twitter:description" content="Escaneá los QR de los emprendimientos del SUDA, descubrí sus productos y mirá sus últimas publicaciones. 21, 22 y 23 de diciembre · 16 a 20 hs." />
-  <meta name="twitter:image" content="https://hubdiunla.github.io/SUDA-EMPRENDE/img/suda favicon.png">
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Emprendedores en el SUDA | Pizarra Virtual" />
+<meta name="twitter:description" content="Escaneá los QR de los emprendimientos del SUDA, descubrí sus productos y mirá sus últimas publicaciones. 21, 22 y 23 de diciembre · 16 a 20 hs." />
+<meta name="twitter:image" content="https://hubdiunla.github.io/SUDA-EMPRENDE/img/suda favicon.png">
 
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -31,8 +31,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Karla:wght@400;500;700;800&family=Roboto+Mono:wght@400;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
 
-  <!-- Generador de PDF individual por emprendedor -->
-  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+<!-- Generador de PDF individual por emprendedor -->
+<script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
 
   <script>
     tailwind.config = {
@@ -101,12 +101,6 @@
         width: 82px !important;
         height: 82px !important;
       }
-
-      .section-heading {
-        margin-top: 10px !important;
-        margin-bottom: 8px !important;
-        break-after: avoid;
-      }
     }
   </style>
 </head>
@@ -119,7 +113,7 @@
         <i class="fa-solid fa-qrcode"></i>
         <span>PIZARRA VIRTUAL · FERIA DE EMPRENDEDORES SUDA</span>
       </div>
-      <div class="flex items-center gap-2 flex-wrap">
+      <div class="flex items-center gap-2">
         <a
           href="#seccion-flyer"
           class="inline-flex items-center gap-1.5 bg-white/15 hover:bg-white/25 text-white font-semibold text-xs sm:text-sm px-3 py-2 rounded-lg transition"
@@ -136,15 +130,15 @@
           Imprimir PDF en A3
         </button>
         <!-- Contador de visitas -->
-        <div
-          id="contadorVisitas"
-          class="inline-flex items-center gap-2 bg-white/15 px-3 py-1.5 rounded-lg text-xs font-mono text-white"
-          title="Visitas registradas de la pizarra virtual"
-        >
-          <i class="fa-regular fa-eye text-green-200"></i>
-          <span>Visitas:</span>
-          <strong id="visitasNumero" class="font-bold text-white">...</strong>
-        </div>
+<div
+  id="contadorVisitas"
+  class="inline-flex items-center gap-2 bg-white/15 px-3 py-1.5 rounded-lg text-xs font-mono text-white"
+  title="Visitas registradas de la pizarra virtual"
+>
+  <i class="fa-regular fa-eye text-green-200"></i>
+  <span>Visitas:</span>
+  <strong id="visitasNumero" class="font-bold text-white">...</strong>
+</div>
       </div>
     </div>
   </div>
@@ -182,6 +176,7 @@
           <i class="fa-regular fa-clock text-green-200"></i>
           <span>16 a 20 hs</span>
         </div>
+       
       </div>
     </div>
   </header>
@@ -251,17 +246,10 @@
         />
       </div>
 
-      <div class="flex items-center gap-2 flex-wrap justify-center">
+      <div class="flex items-center gap-2 flex-wrap">
         <button data-filter="todos" class="filter-btn bg-suda text-white px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer">
           Todos (<span id="countAll">0</span>)
         </button>
-        <button data-filter="presencial" class="filter-btn bg-gray-100 text-gray-700 hover:bg-suda-light px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer">
-          En la Feria (<span id="countPresencial">0</span>)
-        </button>
-        <button data-filter="online" class="filter-btn bg-gray-100 text-gray-700 hover:bg-suda-light px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer">
-          No presenciales (<span id="countNoPresencial">0</span>)
-        </button>
-        <span class="hidden sm:inline text-gray-300">|</span>
         <button data-filter="Voley" class="filter-btn bg-gray-100 text-gray-700 hover:bg-suda-light px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer">
           Vóley
         </button>
@@ -272,57 +260,9 @@
     </div>
   </section>
 
-  <!-- Contenido principal con las 2 secciones separadas -->
-  <main class="max-w-[1680px] w-full mx-auto px-4 py-4 flex-1 space-y-10">
-
-    <!-- SECCIÓN 1: PRESENTES DE FORMA PRESENCIAL EN LA FERIA -->
-    <section id="sectionPresenciales">
-      <div class="section-heading flex flex-wrap items-center justify-between gap-2 mb-4 pb-2 border-b-2 border-suda">
-        <div class="flex items-center gap-2.5">
-          <span class="w-9 h-9 rounded-lg bg-suda text-white flex items-center justify-center shrink-0">
-            <i class="fa-solid fa-store"></i>
-          </span>
-          <div>
-            <h2 class="text-xl md:text-2xl font-extrabold text-gray-900 leading-tight">
-              Presentes en la Feria
-            </h2>
-            <p class="text-xs font-mono text-gray-500">
-              Emprendimientos con stand presencial en el Club Sud América · 21, 22 y 23 de diciembre
-            </p>
-          </div>
-        </div>
-        <span id="badgePresenciales" class="font-mono text-xs font-bold bg-suda-light text-suda-dark px-3 py-1 rounded-full">
-          0 emprendimientos
-        </span>
-      </div>
-
-      <div id="gridPresenciales" class="print-grid grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4"></div>
-    </section>
-
-    <!-- SECCIÓN 2: EMPRENDEDORES DEL SUDA (NO ESTÁN EN LA FERIA) -->
-    <section id="sectionNoPresenciales">
-      <div class="section-heading flex flex-wrap items-center justify-between gap-2 mb-4 pb-2 border-b-2 border-gray-400">
-        <div class="flex items-center gap-2.5">
-          <span class="w-9 h-9 rounded-lg bg-gray-700 text-white flex items-center justify-center shrink-0">
-            <i class="fa-solid fa-globe"></i>
-          </span>
-          <div>
-            <h2 class="text-xl md:text-2xl font-extrabold text-gray-900 leading-tight">
-              Emprendedores del SUDA (No presentes en la feria)
-            </h2>
-            <p class="text-xs font-mono text-gray-500">
-              Comunidad emprendedora del club · Podés conocerlos y contactarlos por redes
-            </p>
-          </div>
-        </div>
-        <span id="badgeNoPresenciales" class="font-mono text-xs font-bold bg-gray-200 text-gray-800 px-3 py-1 rounded-full">
-          0 emprendimientos
-        </span>
-      </div>
-
-      <div id="gridNoPresenciales" class="print-grid grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4"></div>
-    </section>
-
+  <!-- Grilla de 5 columnas -->
+  <main class="max-w-[1680px] w-full mx-auto px-4 py-4 flex-1">
+    <div id="grid" class="print-grid grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4"></div>
     <p id="emptyState" class="hidden text-center text-gray-500 py-12 font-mono text-sm">
       No se encontraron emprendimientos con ese criterio.
     </p>
@@ -353,9 +293,12 @@
 
   <script>
     /*
-      PARA SEPARAR PRESENCIALES DE NO PRESENCIALES:
-      - presencial: true   -> aparece en "Presentes en la Feria"
-      - presencial: false  -> aparece en "Emprendedores del SUDA (No presentes en la feria)"
+      INSTRUCCIONES DE CARPETA ./img/:
+      - Logo del club: img/suda.png
+      - Flyer del club: img/flyer-suda.jpg (o img/flyer.jpg / img/flyer.png)
+      - Logos de cada emprendimiento: propiedad "logo" (ej: "img/lilas-marias.png")
+      - Últimas 3 publicaciones de cada IG en el minicarrusel: array "ultimas3" con hasta 3 objetos:
+        { img: "img/...", caption: "Título o epígrafe corto", postUrl: "https://www.instagram.com/p/..." }
     */
 
     const emprendimientos = [
@@ -365,7 +308,6 @@
         responsable: "Lore",
         suda: "Mamá de Jugadora SUB13A",
         deporte: "Voley",
-        presencial: true,
         url: "https://www.instagram.com/lg_logarcia/",
         handle: "@lg_logarcia",
         logo: "img/lodegarcia.png",
@@ -381,7 +323,6 @@
         responsable: "Mercedes",
         suda: "Mama de Jugadora SUB13A",
         deporte: "Voley",
-        presencial: true,
         url: "https://www.instagram.com/dolci_titino_?lqvp=MWZ2ZjQ2cmppcG5uMA==",
         handle: "@dolci_titino_",
         logo: "img/titino.png",
@@ -397,7 +338,6 @@
         responsable: "Guillermina",
         suda: "Entrenadora SUB14A, SUB16A y SUB18A",
         deporte: "Voley",
-        presencial: true,
         url: "https://www.instagram.com/lunariadeco.ar/",
         handle: "@lunariadeco.ar",
         logo: "img/lunariadeco.png",
@@ -413,7 +353,6 @@
         responsable: "Clari y Justi",
         suda: "Jugadora SUB18A",
         deporte: "Voley",
-        presencial: true,
         url: "https://www.instagram.com/lilas.marias/",
         handle: "@lilas.marias",
         logo: "img/lilasmarias.png",
@@ -429,7 +368,6 @@
         responsable: "Martina",
         suda: "Entrenadora MINI, SUB12A y SUB13A",
         deporte: "Voley",
-        presencial: false,
         url: "https://www.instagram.com/emezeta.nutricion/",
         handle: "@emezeta.nutricion",
         logo: "img/mznutricion.png",
@@ -445,7 +383,6 @@
         responsable: "Rocio",
         suda: "SubCo Patín",
         deporte: "Patín",
-        presencial: true,
         url: "https://www.instagram.com/cuquitasport?jplx=dDhscGhpZWJpODh6",
         handle: "@cuquitasport",
         logo: "img/cuquita.png",
@@ -461,7 +398,6 @@
         responsable: "Delfi y Ari",
         suda: "Jugadora SUB16A",
         deporte: "Voley",
-        presencial: true,
         url: "https://www.instagram.com/somosartemissa/",
         handle: "@somosartemissa",
         logo: "img/artemissa.png",
@@ -477,7 +413,6 @@
         responsable: "Leila",
         suda: "Jugadora SUB21A",
         deporte: "Voley",
-        presencial: false,
         url: "https://www.instagram.com/estetica_lc/",
         handle: "@estetica_lc",
         logo: "img/estelicalc.png",
@@ -493,7 +428,6 @@
         responsable: "Yani",
         suda: "Mama de Jugadora SUB12A",
         deporte: "Voley",
-        presencial: false,
         url: "https://www.instagram.com/tizemapersonalizados",
         handle: "@tizemapersonalizados",
         logo: "img/TIZEMA.png",
@@ -509,7 +443,6 @@
         responsable: "Gabita",
         suda: "Mamá de Jugadora",
         deporte: "Voley",
-        presencial: false,
         url: "https://www.instagram.com/soygabita.essen?cnvx=MXZ4emR2cG13Z2hmMA%3D%3D&utm_source=qr",
         handle: "@soygabita.essen",
         logo: "img/SOYGABITAESSEN.png",
@@ -525,7 +458,6 @@
         responsable: "Cintia",
         suda: "Mamá de Jugadora SUB16A",
         deporte: "Voley",
-        presencial: false,
         url: "https://www.instagram.com/eclatshoes_?knvt=cHpoeTNtcjRtbDM0",
         handle: "@eclatshoes_",
         logo: "img/ECLAT.png",
@@ -541,7 +473,6 @@
         responsable: "Juan y Marcelo",
         suda: "Papas Jugadora SUB13A",
         deporte: "Voley",
-        presencial: true,
         url: "https://www.instagram.com/comoantes115?cnvx=bzhhMXU5cjA5MGFh",
         handle: "@comoantes115",
         logo: "img/comoantes.png",
@@ -557,7 +488,6 @@
         responsable: "Rocio",
         suda: "Mama Jugadora SUB12A",
         deporte: "Voley",
-        presencial: true,
         url: "https://www.instagram.com/rincondecuentos2020?evlk=MTA2Ymh4NGM2eXR4ag==",
         handle: "@rincondecuentos2020",
         logo: "img/rincondecuentos.png",
@@ -573,7 +503,6 @@
         responsable: "Estefi",
         suda: "CD SUDA",
         deporte: "Voley",
-        presencial: true,
         url: "https://drive.google.com/file/d/1CPr6AA93JMJRs2u7Yeh80fAepSAhSys6/view?usp=drive_link",
         handle: "Ver catálogo (Drive)",
         logo: "img/paltin palta.png",
@@ -589,7 +518,6 @@
         responsable: "Euge",
         suda: "Mamá de Jugadora SUB18A",
         deporte: "Voley",
-        presencial: false,
         url: "https://www.instagram.com/livingkidsgonnet?dmpr=MTNqbHd0MTUxMGRrMA%3D%3D",
         handle: "@livingkidsgonnet",
         logo: "img/livingkids.png",
@@ -605,7 +533,6 @@
         responsable: "Nyla",
         suda: "Jugadora SUB16A",
         deporte: "Voley",
-        presencial: true,
         url: "https://www.instagram.com/cookieslaplata__?bqrl=MTJpYWxsbW9rNGF2bw%3D%3D&utm_source=qr",
         handle: "@cookieslaplata__",
         logo: "img/KUKIS.png",
@@ -621,7 +548,6 @@
         responsable: "Soledad",
         suda: "Mama Jugadora SUB16A",
         deporte: "Voley",
-        presencial: true,
         url: "https://www.instagram.com/abrigosdesol?bqrl=aGhjcjR2dDM3NTl6",
         handle: "@abrigosdesol",
         logo: "img/ABRIGOSDESOL.png",
@@ -637,7 +563,6 @@
         responsable: "Ana",
         suda: "Mama Jugadora SUB16B",
         deporte: "Voley",
-        presencial: true,
         url: "https://www.instagram.com/anitahilos?jplx=cTVmcjcyc3U5ZXhm&utm_source=qr",
         handle: "@ANITAHILOS",
         logo: "img/ANITAHILOS.png",
@@ -653,7 +578,6 @@
         responsable: "Carla",
         suda: "Mama Jugadora MINI",
         deporte: "Voley",
-        presencial: false,
         url: "https://www.instagram.com/ind.vitaok?lqvp=MWN3Ynk2eXp4a3l3ZQ%3D%3D&utm_source=qr",
         handle: "@ind.vitaok",
         logo: "img/VITA.png",
@@ -669,7 +593,6 @@
         responsable: "Romina",
         suda: "Mama Jugadora SUB14A",
         deporte: "Voley y Patín",
-        presencial: true,
         url: "https://www.instagram.com/laschulasweb?lqvp=MTEyZ3oyYjJiNXhpOQ==",
         handle: "@laschulasweb",
         logo: "img/LASCHULAS.png",
@@ -685,7 +608,6 @@
         responsable: "Dario",
         suda: "Papa Jugadora Voley MINI",
         deporte: "Voley y Staff del Club",
-        presencial: false,
         url: "https://www.instagram.com/tatetipi/",
         handle: "@tatetipi",
         logo: "img/TATETIPI.png",
@@ -701,7 +623,6 @@
         responsable: "Carolina",
         suda: "SubCo Patín",
         deporte: "Patín",
-        presencial: true,
         url: "https://www.instagram.com/cb.creacionesentela?bqrl=aHQ4M2htYmtrYjFu",
         handle: "@cb.creacionesentela",
         logo: "img/cb.png",
@@ -717,7 +638,6 @@
         responsable: "Aldana",
         suda: "CD SUDA",
         deporte: "Patín",
-        presencial: true,
         url: "https://www.instagram.com/lazo3d.impresiones?dmpr=MWhkdmd4NmxmOHMxbg==",
         handle: "@lazo3d.impresiones",
         logo: "img/Lazo 3D.png",
@@ -733,7 +653,6 @@
         responsable: "Goyo",
         suda: "Papa Jugadora SUB18A",
         deporte: "Voley",
-        presencial: false,
         url: "https://www.instagram.com/tapiceriagoyo?bqrl=MW5tZzhpcXpnMmVwYg%3D%3D",
         handle: "@tapiceriagoyo",
         logo: "img/goyo.png",
@@ -749,7 +668,6 @@
         responsable: "Pau",
         suda: "Jugadora SUB16A",
         deporte: "Voley",
-        presencial: true,
         url: "https://www.instagram.com/emezeta.nutricion/",
         handle: "@emezeta.nutricion",
         logo: "img/DulcePau.png",
@@ -808,24 +726,15 @@
         ]
       }
     ];
+   
 
-    const sectionPresenciales = document.getElementById('sectionPresenciales');
-    const sectionNoPresenciales = document.getElementById('sectionNoPresenciales');
-    const gridPresenciales = document.getElementById('gridPresenciales');
-    const gridNoPresenciales = document.getElementById('gridNoPresenciales');
-    const badgePresenciales = document.getElementById('badgePresenciales');
-    const badgeNoPresenciales = document.getElementById('badgeNoPresenciales');
-
+    const grid = document.getElementById('grid');
     const searchInput = document.getElementById('searchInput');
     const emptyState = document.getElementById('emptyState');
     const countAll = document.getElementById('countAll');
-    const countPresencial = document.getElementById('countPresencial');
-    const countNoPresencial = document.getElementById('countNoPresencial');
     const filterBtns = document.querySelectorAll('.filter-btn');
 
     countAll.textContent = emprendimientos.length;
-    countPresencial.textContent = emprendimientos.filter((e) => e.presencial).length;
-    countNoPresencial.textContent = emprendimientos.filter((e) => !e.presencial).length;
 
     let currentFilter = 'todos';
     const slideIndexes = {};
@@ -848,7 +757,7 @@
       return `https://api.qrserver.com/v1/create-qr-code/?size=240x240&margin=6&data=${encodeURIComponent(targetUrl)}`;
     }
 
-    function buildMiniCarouselHTML(item, realIdx) {
+    function buildMiniCarouselHTML(item, idx) {
       const slides = [
         {
           badge: "INSTAGRAM EN VIVO",
@@ -856,7 +765,7 @@
           cta: "Ir a Instagram"
         },
         {
-          badge: item.presencial ? "EN LA FERIA SUDA" : "EMPRENDEDOR SUDA",
+          badge: "FERIA SUDA",
           texto: `${item.nombre} · ${item.tema}`,
           cta: "Ver novedades"
         },
@@ -888,7 +797,7 @@
       `).join('');
 
       return `
-        <div class="no-print mt-3 pt-2.5 border-t border-gray-100" data-carousel="${realIdx}">
+        <div class="no-print mt-3 pt-2.5 border-t border-gray-100" data-carousel="${idx}">
           <div class="flex items-center justify-between mb-1.5">
             <span class="text-[10px] font-mono uppercase tracking-wider text-gray-500 flex items-center gap-1">
               <i class="fa-brands fa-instagram text-pink-600"></i>
@@ -897,13 +806,13 @@
             <div class="flex items-center gap-1">
               <button
                 type="button"
-                onclick="moveSlide(${realIdx}, -1)"
+                onclick="moveSlide(${idx}, -1)"
                 class="w-6 h-6 rounded bg-gray-100 hover:bg-suda hover:text-white text-gray-700 text-xs font-bold flex items-center justify-center cursor-pointer transition"
                 title="Anterior"
               >‹</button>
               <button
                 type="button"
-                onclick="moveSlide(${realIdx}, 1)"
+                onclick="moveSlide(${idx}, 1)"
                 class="w-6 h-6 rounded bg-gray-100 hover:bg-suda hover:text-white text-gray-700 text-xs font-bold flex items-center justify-center cursor-pointer transition"
                 title="Siguiente"
               >›</button>
@@ -915,6 +824,8 @@
         </div>
       `;
     }
+
+   
 
     window.moveSlide = function (carouselIdx, delta) {
       const wrapper = document.querySelector(`[data-carousel="${carouselIdx}"]`);
@@ -935,152 +846,116 @@
       if (counter) counter.textContent = `${next + 1}/${slides.length}`;
     };
 
-    function createCardHTML(item, realIdx) {
-      const estadoBadge = item.presencial
-        ? `<span class="inline-block font-mono text-[10px] uppercase font-bold px-2 py-0.5 rounded bg-emerald-100 text-emerald-800">En la feria</span>`
-        : `<span class="inline-block font-mono text-[10px] uppercase font-bold px-2 py-0.5 rounded bg-gray-200 text-gray-700">No presencial</span>`;
+    function renderCards() {
+      const query = searchInput.value.trim().toLowerCase();
 
-      return `
-        <article class="empre-card bg-white rounded-xl border border-gray-200 shadow-sm hover:shadow-md transition flex flex-col p-3.5">
-          <!-- Encabezado -->
-          <div class="mb-2">
-            <div class="flex items-center justify-between gap-1 flex-wrap mb-1">
-              <span class="inline-block font-mono text-[10px] uppercase font-semibold px-2 py-0.5 rounded bg-suda-light text-suda-dark">
+      const filtered = emprendimientos.filter((item) => {
+        const matchFilter =
+          currentFilter === 'todos' ||
+          item.deporte.toLowerCase().includes(currentFilter.toLowerCase());
+        const matchQuery =
+          !query ||
+          item.nombre.toLowerCase().includes(query) ||
+          item.tema.toLowerCase().includes(query) ||
+          item.responsable.toLowerCase().includes(query) ||
+          item.suda.toLowerCase().includes(query);
+        return matchFilter && matchQuery;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+      grid.innerHTML = filtered
+        .map((item, idx) => `
+          <article class="empre-card bg-white rounded-xl border border-gray-200 shadow-sm hover:shadow-md transition flex flex-col p-3.5">
+            <!-- Encabezado -->
+            <div class="mb-2">
+              <span class="inline-block font-mono text-[10px] uppercase font-semibold px-2 py-0.5 rounded bg-suda-light text-suda-dark mb-1">
                 ${item.deporte}
               </span>
-              ${estadoBadge}
+              <h2 class="text-base font-extrabold text-gray-900 leading-snug truncate" title="${item.nombre}">
+                ${item.nombre}
+              </h2>
             </div>
-            <h2 class="text-base font-extrabold text-gray-900 leading-snug truncate" title="${item.nombre}">
-              ${item.nombre}
-            </h2>
-          </div>
 
-          <!-- Info / Rubro -->
-          <p class="text-xs text-gray-600 mb-3 min-h-[32px] leading-snug">
-            ${item.tema}
-          </p>
+            <!-- Info / Rubro -->
+            <p class="text-xs text-gray-600 mb-3 min-h-[32px] leading-snug">
+              ${item.tema}
+            </p>
 
-          <!-- QR y Logo al lado con el mismo tamaño -->
-          <div class="grid grid-cols-2 gap-2 mb-2.5">
+            <!-- QR y Logo al lado con el mismo tamaño -->
+            <div class="grid grid-cols-2 gap-2 mb-2.5">
+              <a
+                href="${item.url}"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="aspect-square p-1.5 bg-white border border-gray-200 rounded-lg hover:border-suda transition flex items-center justify-center"
+                title="Escanear QR de ${item.nombre}"
+              >
+                <img
+                  src="${getQrUrl(item.url)}"
+                  alt="QR de ${item.nombre}"
+                  class="dual-box-img w-full h-full object-contain"
+                  loading="lazy"
+                />
+              </a>
+
+              <div
+                class="aspect-square p-1.5 bg-gray-50 border border-gray-200 rounded-lg flex items-center justify-center overflow-hidden"
+                title="Logo de ${item.nombre}"
+              >
+                <img
+                  src="${item.logo}"
+                  alt="Logo de ${item.nombre}"
+                  class="dual-box-img w-full h-full object-contain"
+                  loading="lazy"
+                  onerror="
+                    this.style.display='none';
+                    const fb = this.nextElementSibling;
+                    if(fb) fb.classList.remove('hidden');
+                  "
+                />
+                <span class="hidden text-[10px] font-mono text-gray-400 text-center leading-tight px-1">
+                  Logo<br/>${item.nombre}
+                </span>
+              </div>
+            </div>
+
+            <!-- Enlace de Instagram -->
             <a
               href="${item.url}"
               target="_blank"
               rel="noopener noreferrer"
-              class="aspect-square p-1.5 bg-white border border-gray-200 rounded-lg hover:border-suda transition flex items-center justify-center"
-              title="Escanear QR de ${item.nombre}"
+              class="text-center font-mono text-[11px] font-semibold text-suda hover:underline truncate mb-2"
             >
-              <img
-                src="${getQrUrl(item.url)}"
-                alt="QR de ${item.nombre}"
-                class="dual-box-img w-full h-full object-contain"
-                loading="lazy"
-              />
+              ${item.handle}
             </a>
 
-            <div
-              class="aspect-square p-1.5 bg-gray-50 border border-gray-200 rounded-lg flex items-center justify-center overflow-hidden"
-              title="Logo de ${item.nombre}"
-            >
-              <img
-                src="${item.logo}"
-                alt="Logo de ${item.nombre}"
-                class="dual-box-img w-full h-full object-contain"
-                loading="lazy"
-                onerror="
-                  this.style.display='none';
-                  const fb = this.nextElementSibling;
-                  if(fb) fb.classList.remove('hidden');
-                "
-              />
-              <span class="hidden text-[10px] font-mono text-gray-400 text-center leading-tight px-1">
-                Logo<br/>${item.nombre}
-              </span>
+            <!-- Responsable y vínculo SUDA -->
+            <div class="text-[11px] text-gray-500 bg-gray-50 rounded-lg p-2 space-y-0.5 mt-auto">
+              <p class="truncate"><strong class="text-gray-700">Responsable.:</strong> ${item.responsable}</p>
+              <p class="truncate"><strong class="text-gray-700">SUDA:</strong> ${item.suda}</p>
             </div>
-          </div>
 
-          <!-- Enlace de Instagram -->
-          <a
-            href="${item.url}"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="text-center font-mono text-[11px] font-semibold text-suda hover:underline truncate mb-2"
-          >
-            ${item.handle}
-          </a>
+            <!-- Botón para descargar ficha individual en PDF para el stand -->
+<button
+  type="button"
+  onclick="descargarPdfEmprendedor(${idx})"
+  class="no-print mt-2.5 w-full inline-flex items-center justify-center gap-1.5 bg-suda hover:bg-suda-dark text-white text-xs font-bold py-2 px-3 rounded-lg transition cursor-pointer"
+>
+  <i class="fa-solid fa-file-pdf"></i>
+  Descargar PDF stand
+</button>
 
-          <!-- Responsable y vínculo SUDA -->
-          <div class="text-[11px] text-gray-500 bg-gray-50 rounded-lg p-2 space-y-0.5 mt-auto">
-            <p class="truncate"><strong class="text-gray-700">Responsable:</strong> ${item.responsable}</p>
-            <p class="truncate"><strong class="text-gray-700">SUDA:</strong> ${item.suda}</p>
-          </div>
-
-          <!-- Botón para descargar ficha individual en PDF para el stand -->
-          <button
-            type="button"
-            onclick="descargarPdfEmprendedor(${realIdx})"
-            class="no-print mt-2.5 w-full inline-flex items-center justify-center gap-1.5 bg-suda hover:bg-suda-dark text-white text-xs font-bold py-2 px-3 rounded-lg transition cursor-pointer"
-          >
-            <i class="fa-solid fa-file-pdf"></i>
-            Descargar PDF stand
-          </button>
-
-          <!-- Minicarrusel -->
-          ${buildMiniCarouselHTML(item, realIdx)}
-        </article>
-      `;
-    }
-
-    function renderCards() {
-      const query = searchInput.value.trim().toLowerCase();
-
-      const filteredWithIndex = emprendimientos
-        .map((item, realIdx) => ({ item, realIdx }))
-        .filter(({ item }) => {
-          let matchFilter = true;
-          if (currentFilter === 'presencial') matchFilter = item.presencial === true;
-          else if (currentFilter === 'online') matchFilter = item.presencial === false;
-          else if (currentFilter !== 'todos') {
-            matchFilter = item.deporte.toLowerCase().includes(currentFilter.toLowerCase());
-          }
-
-          const matchQuery =
-            !query ||
-            item.nombre.toLowerCase().includes(query) ||
-            item.tema.toLowerCase().includes(query) ||
-            item.responsable.toLowerCase().includes(query) ||
-            item.suda.toLowerCase().includes(query);
-
-          return matchFilter && matchQuery;
-        });
-
-      const presenciales = filteredWithIndex.filter(({ item }) => item.presencial);
-      const noPresenciales = filteredWithIndex.filter(({ item }) => !item.presencial);
-
-      // Sección 1: Presenciales
-      if (presenciales.length > 0) {
-        sectionPresenciales.classList.remove('hidden');
-        gridPresenciales.innerHTML = presenciales.map(({ item, realIdx }) => createCardHTML(item, realIdx)).join('');
-        badgePresenciales.textContent = `${presenciales.length} ${presenciales.length === 1 ? 'emprendimiento' : 'emprendimientos'}`;
-      } else {
-        sectionPresenciales.classList.add('hidden');
-        gridPresenciales.innerHTML = '';
-      }
-
-      // Sección 2: No presenciales
-      if (noPresenciales.length > 0) {
-        sectionNoPresenciales.classList.remove('hidden');
-        gridNoPresenciales.innerHTML = noPresenciales.map(({ item, realIdx }) => createCardHTML(item, realIdx)).join('');
-        badgeNoPresenciales.textContent = `${noPresenciales.length} ${noPresenciales.length === 1 ? 'emprendimiento' : 'emprendimientos'}`;
-      } else {
-        sectionNoPresenciales.classList.add('hidden');
-        gridNoPresenciales.innerHTML = '';
-      }
-
-      if (filteredWithIndex.length === 0) {
-        emptyState.classList.remove('hidden');
-      } else {
-        emptyState.classList.add('hidden');
-      }
+            <!-- Minicarrusel con las últimas 3 publicaciones -->
+            ${buildMiniCarouselHTML(item, idx)}
+          </article>
+        `)
+        .join('');
     }
 
     filterBtns.forEach((btn) => {
@@ -1101,32 +976,34 @@
   </script>
 
   <script>
-    (async function initContadorVisitas() {
-      const el = document.getElementById('visitasNumero');
-      if (!el) return;
+  (async function initContadorVisitas() {
+    const el = document.getElementById('visitasNumero');
+    if (!el) return;
 
-      const namespace = 'feria-emprendedores-suda-tolosa-2026';
-      const key = 'visitas-totales';
-      const localKey = `fallback_visitas_${namespace}_${key}`;
+    // Clave única para este proyecto (podés cambiarla si publicás otra pizarra)
+    const namespace = 'feria-emprendedores-suda-tolosa-2026';
+    const key = 'visitas-totales';
+    const localKey = `fallback_visitas_${namespace}_${key}`;
 
-      const localCount = (parseInt(localStorage.getItem(localKey) || '0', 10) || 0) + 1;
-      localStorage.setItem(localKey, String(localCount));
+    // Respaldo local por si no hay conexión o el servicio externo falla
+    const localCount = (parseInt(localStorage.getItem(localKey) || '0', 10) || 0) + 1;
+    localStorage.setItem(localKey, String(localCount));
 
-      try {
-        const res = await fetch(`https://api.counterapi.dev/v1/${encodeURIComponent(namespace)}/${encodeURIComponent(key)}/up`, {
-          method: 'GET',
-          cache: 'no-store'
-        });
-        if (!res.ok) throw new Error('Respuesta no OK');
-        const data = await res.json();
-        const total = typeof data.count === 'number' ? data.count : localCount;
-        el.textContent = total.toLocaleString('es-AR');
-      } catch (err) {
-        el.textContent = localCount.toLocaleString('es-AR');
-      }
-    })();
+    try {
+      const res = await fetch(`https://api.counterapi.dev/v1/${encodeURIComponent(namespace)}/${encodeURIComponent(key)}/up`, {
+        method: 'GET',
+        cache: 'no-store'
+      });
+      if (!res.ok) throw new Error('Respuesta no OK');
+      const data = await res.json();
+      const total = typeof data.count === 'number' ? data.count : localCount;
+      el.textContent = total.toLocaleString('es-AR');
+    } catch (err) {
+      el.textContent = localCount.toLocaleString('es-AR');
+    }
+  })();
 
-    // Convierte una imagen (QR o logo desde ./img/) a DataURL para insertarla en el PDF
+// Convierte una imagen (QR o logo desde ./img/) a DataURL para insertarla en el PDF
     function imagenADataUrl(src) {
       return new Promise((resolve) => {
         if (!src) return resolve(null);
@@ -1153,8 +1030,8 @@
       });
     }
 
-    window.descargarPdfEmprendedor = async function (realIdx) {
-      const item = emprendimientos[realIdx];
+    window.descargarPdfEmprendedor = async function (idx) {
+      const item = emprendimientos[idx];
       if (!item || !window.jspdf || !window.jspdf.jsPDF) {
         alert('No se pudo inicializar el generador de PDF.');
         return;
@@ -1172,10 +1049,7 @@
       doc.rect(0, 0, pageW, 24, 'F');
 
       // Logo del club si existe
-      const clubLogo = await imagenADataUrl('img/suda favicon.png')
-        .then((r) => r || imagenADataUrl('img/suda.png'))
-        .then((r) => r || imagenADataUrl('suda.png'));
-
+      const clubLogo = await imagenADataUrl('img/suda.png').then((r) => r || imagenADataUrl('suda.png'));
       if (clubLogo) {
         doc.setFillColor(255, 255, 255);
         doc.roundedRect(8, 3.5, 17, 17, 2.5, 2.5, 'F');
@@ -1267,6 +1141,12 @@
         .replace(/^-|-$/g, '');
       doc.save(`stand-a5-${safeName}.pdf`);
     };
-  </script>
+
+   
+
+</script>
+
+
+
 </body>
 </html>
