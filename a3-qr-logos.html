@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pizarra A3 · QR y Logos | SUDA Emprende</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Karla:wght@400;600;700;800&family=Roboto+Mono:wght@500;600&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            suda: {
+              DEFAULT: '#00682B',
+              dark: '#004D20',
+              light: '#E8F4EC',
+            }
+          },
+          fontFamily: {
+            sans: ['Karla', 'sans-serif'],
+            mono: ['Roboto Mono', 'monospace'],
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    @page {
+      size: A3 landscape;
+      margin: 8mm;
+    }
+
+    body {
+      background: #e5e7eb;
+      color: #14221a;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    .sheet-a3 {
+      width: 404mm; /* 420mm - 16mm de márgenes */
+      min-height: 278mm; /* 297mm - 19mm */
+      margin: 16px auto;
+      background: #ffffff;
+      padding: 8mm 10mm;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+      display: flex;
+      flex-direction: column;
+      box-sizing: border-box;
+    }
+
+    @media print {
+      body {
+        background: #ffffff !important;
+        margin: 0 !important;
+      }
+
+      .no-print {
+        display: none !important;
+      }
+
+      .sheet-a3 {
+        width: 100% !important;
+        min-height: auto !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        box-shadow: none !important;
+        page-break-after: always;
+        break-after: page;
+      }
+
+      .sheet-a3:last-of-type {
+        page-break-after: auto;
+        break-after: auto;
+      }
+    }
+
+    .qr-logo-card {
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Barra superior solo visible en pantalla -->
+  <div class="no-print sticky top-0 z-30 bg-suda-dark text-white px-4 py-3 shadow-md">
+    <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-3">
+      <div class="font-mono text-xs sm:text-sm">
+        VISTA PREVIA · 2 HOJAS A3 (PRESENCIALES / NO PRESENCIALES)
+      </div>
+      <div class="flex items-center gap-2">
+        <a
+          href="index.html"
+          class="bg-white/15 hover:bg-white/25 text-white text-xs font-bold px-3 py-2 rounded-lg transition"
+        >
+          ← Volver a la web
+        </a>
+        <button
+          type="button"
+          onclick="window.print()"
+          class="bg-white text-suda-dark hover:bg-suda-light text-xs font-bold px-4 py-2 rounded-lg shadow cursor-pointer transition"
+        >
+          Imprimir / Guardar PDF (2 hojas A3)
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- HOJA A3 #1: PRESENCIALES -->
+  <section class="sheet-a3">
+    <header class="flex items-center justify-between border-b-2 border-suda pb-3 mb-4">
+      <div class="flex items-center gap-3">
+        <img
+          src="img/suda favicon.png"
+          alt="Club Sud América"
+          class="w-12 h-12 object-contain"
+          onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='img/suda.png';}else{this.style.display='none';}"
+        />
+        <div>
+          <h1 class="text-2xl font-extrabold text-suda-dark leading-tight tracking-tight">
+            FERIA DE EMPRENDEDORES · SUDA — PRESENTES EN LA FERIA
+          </h1>
+          <p class="font-mono text-xs text-gray-500">
+            Club Sud América (Tolosa) · 21, 22 y 23 de Diciembre · 16 a 20 hs · Escaneá el QR para visitar cada emprendimiento
+          </p>
+        </div>
+      </div>
+      <span class="font-mono text-xs font-bold bg-suda-light text-suda-dark px-3 py-1 rounded-full">
+        HOJA 1/2 · PRESENCIALES (<span id="countP">0</span>)
+      </span>
+    </header>
+
+    <!-- Grilla 3x6 para 18 presenciales -->
+    <div id="gridPresenciales" class="grid grid-cols-3 gap-x-6 gap-y-4 flex-1 items-center"></div>
+
+    <footer class="mt-4 pt-2 border-t border-gray-200 flex items-center justify-between font-mono text-[10px] text-gray-400">
+      <span>hubdiunla.github.io/SUDA-EMPRENDE</span>
+      <span class="text-suda-dark font-semibold">Web creada por BLÖMS 2026</span>
+    </footer>
+  </section>
+
+  <!-- HOJA A3 #2: NO PRESENCIALES -->
+  <section class="sheet-a3">
+    <header class="flex items-center justify-between border-b-2 border-gray-700 pb-3 mb-4">
+      <div class="flex items-center gap-3">
+        <img
+          src="img/suda favicon.png"
+          alt="Club Sud América"
+          class="w-12 h-12 object-contain"
+          onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='img/suda.png';}else{this.style.display='none';}"
+        />
+        <div>
+          <h1 class="text-2xl font-extrabold text-gray-900 leading-tight tracking-tight">
+            EMPRENDEDORES DEL SUDA — NO PRESENTES EN LA FERIA
+          </h1>
+          <p class="font-mono text-xs text-gray-500">
+            Comunidad emprendedora del Club Sud América (Tolosa) · Escaneá el QR para visitar cada Instagram
+          </p>
+        </div>
+      </div>
+      <span class="font-mono text-xs font-bold bg-gray-200 text-gray-800 px-3 py-1 rounded-full">
+        HOJA 2/2 · NO PRESENCIALES (<span id="countNP">0</span>)
+      </span>
+    </header>
+
+    <!-- Grilla 2x5 para 10 no presenciales (más grandes y legibles) -->
+    <div id="gridNoPresenciales" class="grid grid-cols-2 gap-x-10 gap-y-5 flex-1 items-center"></div>
+
+    <footer class="mt-4 pt-2 border-t border-gray-200 flex items-center justify-between font-mono text-[10px] text-gray-400">
+      <span>hubdiunla.github.io/SUDA-EMPRENDE</span>
+      <span class="text-suda-dark font-semibold">Web creada por BLÖMS 2026</span>
+    </footer>
+  </section>
+
+  <script>
+    const emprendimientos = [
+      // PRESENCIALES (18)
+      { nombre: "LO DE GARCIA", presencial: true, url: "https://www.instagram.com/lg_logarcia/", handle: "@lg_logarcia", logo: "img/lodegarcia.png" },
+      { nombre: "TITINO", presencial: true, url: "https://www.instagram.com/dolci_titino_?lqvp=MWZ2ZjQ2cmppcG5uMA==", handle: "@dolci_titino_", logo: "img/titino.png" },
+      { nombre: "LUNARIA DECO", presencial: true, url: "https://www.instagram.com/lunariadeco.ar/", handle: "@lunariadeco.ar", logo: "img/lunariadeco.png" },
+      { nombre: "LILAS MARIAS", presencial: true, url: "https://www.instagram.com/lilas.marias/", handle: "@lilas.marias", logo: "img/lilasmarias.png" },
+      { nombre: "CUQUITA", presencial: true, url: "https://www.instagram.com/cuquitasport?jplx=dDhscGhpZWJpODh6", handle: "@cuquitasport", logo: "img/cuquita.png" },
+      { nombre: "SOMOS ARTEMISSA", presencial: true, url: "https://www.instagram.com/somosartemissa/", handle: "@somosartemissa", logo: "img/artemissa.png" },
+      { nombre: "COMO ANTES", presencial: true, url: "https://www.instagram.com/comoantes115?cnvx=bzhhMXU5cjA5MGFh", handle: "@comoantes115", logo: "img/comoantes.png" },
+      { nombre: "PALTIN PALTA", presencial: true, url: "https://drive.google.com/file/d/1CPr6AA93JMJRs2u7Yeh80fAepSAhSys6/view?usp=drive_link", handle: "Ver catálogo (Drive)", logo: "img/paltin palta.png" },
+      { nombre: "KUKIS", presencial: true, url: "https://www.instagram.com/cookieslaplata__?bqrl=MTJpYWxsbW9rNGF2bw%3D%3D&utm_source=qr", handle: "@cookieslaplata__", logo: "img/KUKIS.png" },
+      { nombre: "ABRIGOS DE SOL", presencial: true, url: "https://www.instagram.com/abrigosdesol?bqrl=aGhjcjR2dDM3NTl6", handle: "@abrigosdesol", logo: "img/ABRIGOSDESOL.png" },
+      { nombre: "ANITA HILOS", presencial: true, url: "https://www.instagram.com/anitahilos?jplx=cTVmcjcyc3U5ZXhm&utm_source=qr", handle: "@ANITAHILOS", logo: "img/ANITAHILOS.png" },
+      { nombre: "LAS CHULAS", presencial: true, url: "https://www.instagram.com/laschulasweb?lqvp=MTEyZ3oyYjJiNXhpOQ==", handle: "@laschulasweb", logo: "img/LASCHULAS.png" },
+      { nombre: "CB", presencial: true, url: "https://www.instagram.com/cb.creacionesentela?bqrl=aHQ4M2htYmtrYjFu", handle: "@cb.creacionesentela", logo: "img/cb.png" },
+      { nombre: "LAZO 3D", presencial: true, url: "https://www.instagram.com/lazo3d.impresiones?dmpr=MWhkdmd4NmxmOHMxbg==", handle: "@lazo3d.impresiones", logo: "img/Lazo 3D.png" },
+      { nombre: "DULCE PAU", presencial: true, url: "https://www.instagram.com/emezeta.nutricion/", handle: "@emezeta.nutricion", logo: "img/DulcePau.png" },
+      { nombre: "PEDACITO DE AMOR", presencial: true, url: "https://www.instagram.com/pedacito.de.amorr?hvrq=MTdsd2ZxOTBxZmYyZA%3D%3D", handle: "@pedacito.de.amorr", logo: "img/pedacitodeamor.png" },
+      { nombre: "CREACIONES RARTT", presencial: true, url: "https://www.instagram.com/creacionesrartt?utm_source=qr&fqnt=ZXo5YmU0NzN5dng%3D", handle: "@creacionesrartt", logo: "img/creacionesrartt.png" },
+      { nombre: "VLY", presencial: true, url: "https://www.instagram.com/vly.volleywear/", handle: "@vly.volleywear", logo: "img/vly.png" },
+      { nombre: "LUMINARES", presencial: true, url: "https://www.instagram.com/luminares.espacioholistico?utm_source=qr&bqrl=MTlicTVpaTV2ejB5Nw%3D%3D/", handle: "@luminares.espacioholistico", logo: "img/luminares.png" },
+       { nombre: "C & G", presencial: true, url: "https://wa.me/5492215066227?s=p", handle: "@luminares.espacioholistico", logo: "img/Cande y Guada.png" },
+
+      // NO PRESENCIALES (10)
+      { nombre: "MZ NUTRICION", presencial: false, url: "https://www.instagram.com/emezeta.nutricion/", handle: "@emezeta.nutricion", logo: "img/mznutricion.png" },
+      { nombre: "LC", presencial: false, url: "https://www.instagram.com/estetica_lc/", handle: "@estetica_lc", logo: "img/estelicalc.png" },
+      { nombre: "TIZEMA", presencial: false, url: "https://www.instagram.com/tizemapersonalizados", handle: "@tizemapersonalizados", logo: "img/TIZEMA.png" },
+      { nombre: "SOY GABITA ESSEN", presencial: false, url: "https://www.instagram.com/soygabita.essen?cnvx=MXZ4emR2cG13Z2hmMA%3D%3D&utm_source=qr", handle: "@soygabita.essen", logo: "img/SOYGABITAESSEN.png" },
+      { nombre: "ECLATSHOES", presencial: false, url: "https://www.instagram.com/eclatshoes_?knvt=cHpoeTNtcjRtbDM0", handle: "@eclatshoes_", logo: "img/ECLAT.png" },
+      { nombre: "RINCON DE CUENTOS", presencial: false, url: "https://www.instagram.com/rincondecuentos2020?evlk=MTA2Ymh4NGM2eXR4ag==", handle: "@rincondecuentos2020", logo: "img/rincondecuentos.png" },
+      { nombre: "LIVING KIDS GONNET", presencial: false, url: "https://www.instagram.com/livingkidsgonnet?dmpr=MTNqbHd0MTUxMGRrMA%3D%3D", handle: "@livingkidsgonnet", logo: "img/livingkids.png" },
+      { nombre: "VITA", presencial: false, url: "https://www.instagram.com/ind.vitaok?lqvp=MWN3Ynk2eXp4a3l3ZQ%3D%3D&utm_source=qr", handle: "@ind.vitaok", logo: "img/VITA.png" },
+      { nombre: "TATETIPI", presencial: false, url: "https://www.instagram.com/tatetipi/", handle: "@tatetipi", logo: "img/TATETIPI.png" },
+      { nombre: "TAPICERIA GOYO", presencial: false, url: "https://www.instagram.com/tapiceriagoyo?bqrl=MW5tZzhpcXpnMmVwYg%3D%3D", handle: "@tapiceriagoyo", logo: "img/goyo.png" }
+    ];
+
+    function getQrUrl(targetUrl) {
+      return `https://api.qrserver.com/v1/create-qr-code/?size=280x280&margin=6&data=${encodeURIComponent(targetUrl)}`;
+    }
+
+    function renderItem(item, sizeClass) {
+      return `
+        <div class="qr-logo-card flex flex-col items-center">
+          <div class="flex items-center justify-center gap-3">
+            <!-- QR -->
+            <div class="${sizeClass} p-1.5 bg-white border border-gray-200 rounded-xl flex items-center justify-center">
+              <img
+                src="${getQrUrl(item.url)}"
+                alt="QR de ${item.nombre}"
+                class="w-full h-full object-contain"
+              />
+            </div>
+
+            <!-- Logo -->
+            <div class="${sizeClass} p-1.5 bg-gray-50 border border-gray-200 rounded-xl flex items-center justify-center overflow-hidden">
+              <img
+                src="${item.logo}"
+                alt="Logo de ${item.nombre}"
+                class="w-full h-full object-contain"
+                onerror="
+                  this.style.display='none';
+                  const fb = this.nextElementSibling;
+                  if(fb) fb.classList.remove('hidden');
+                "
+              />
+              <span class="hidden text-[10px] font-mono text-gray-500 text-center leading-tight px-1">
+                ${item.nombre}
+              </span>
+            </div>
+          </div>
+
+          <span class="mt-1.5 font-mono text-xs font-semibold text-suda tracking-tight text-center">
+            ${item.handle}
+          </span>
+        </div>
+      `;
+    }
+
+    const presenciales = emprendimientos.filter((e) => e.presencial);
+    const noPresenciales = emprendimientos.filter((e) => !e.presencial);
+
+    document.getElementById('countP').textContent = presenciales.length;
+    document.getElementById('countNP').textContent = noPresenciales.length;
+
+    document.getElementById('gridPresenciales').innerHTML = presenciales
+      .map((item) => renderItem(item, 'w-[36mm] h-[36mm]'))
+      .join('');
+
+    document.getElementById('gridNoPresenciales').innerHTML = noPresenciales
+      .map((item) => renderItem(item, 'w-[42mm] h-[42mm]'))
+      .join('');
+  </script>
+</body>
+</html>
