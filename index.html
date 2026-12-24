@@ -356,527 +356,496 @@
     </div>
   </div>
 
-  <script>
-    /*
-      PARA SEPARAR PRESENCIALES DE NO PRESENCIALES:
-      - presencial: true   -> aparece en "Presentes en la Feria"
-      - presencial: false  -> aparece en "Emprendedores del SUDA (No presentes en la feria)"
-    */
+ <script>
+  /*
+    PARA SEPARAR PRESENCIALES DE NO PRESENCIALES:
+    - presencial: true   -> aparece en "Presentes en la Feria"
+    - presencial: false  -> aparece en "Emprendedores del SUDA (No presentes en la feria)"
+  */
 
-    const emprendimientos = [
-      {
-        nombre: "LO GARCIA",
-        tema: "Cerámica, Accesorios y más",
-        responsable: "Lore",
-        suda: "Mamá de Jugadora SUB13A",
-        deporte: "Voley",
-        presencial: true,
-        url: "https://www.instagram.com/lg_logarcia/",
-        handle: "@lg_logarcia",
-        logo: "img/lodegarcia.png",
-        ultimas3: [
-          { src: "img/productos/ldg1.png", caption: "Última publicación #1" },
-          { src: "img/productos/ldg2.png", caption: "Última publicación #2"},
-          { img: "img/garcia-3.jpg", caption: "Última publicación #3", postUrl: "https://www.instagram.com/lg_logarcia/" }
-        ]
-      },
-      {
-        nombre: "TITINO",
-        tema: "Repostería",
-        responsable: "Mercedes",
-        suda: "Mama de Jugadora SUB13A",
-        deporte: "Voley",
-        presencial: true,
-        url: "https://www.instagram.com/dolci_titino_?lqvp=MWZ2ZjQ2cmppcG5uMA==",
-        handle: "@dolci_titino_",
-        logo: "img/titino.png",
-        ultimas3: [
-          { img: "img/titino-1.jpg", caption: "Última publicación #1", postUrl: "https://www.instagram.com/dolci_titino_?lqvp=MWZ2ZjQ2cmppcG5uMA==" },
-          { img: "img/titino-2.jpg", caption: "Última publicación #2", postUrl: "https://www.instagram.com/dolci_titino_?lqvp=MWZ2ZjQ2cmppcG5uMA==" },
-          { img: "img/titino-3.jpg", caption: "Última publicación #3", postUrl: "https://www.instagram.com/dolci_titino_?lqvp=MWZ2ZjQ2cmppcG5uMA==" }
-        ]
-      },
-      {
-        nombre: "LUNARIA DECO",
-        tema: "Deco y piezas en yeso",
-        responsable: "Guillermina",
-        suda: "Entrenadora SUB14A, SUB16A y SUB18A",
-        deporte: "Voley",
-        presencial: true,
-        url: "https://www.instagram.com/lunariadeco.ar/",
-        handle: "@lunariadeco.ar",
-        logo: "img/lunariadeco.png",
-        ultimas3: [
-          { img: "img/lunaria-1.jpg", caption: "Última publicación #1", postUrl: "https://www.instagram.com/lunariadeco.ar/" },
-          { img: "img/lunaria-2.jpg", caption: "Última publicación #2", postUrl: "https://www.instagram.com/lunariadeco.ar/" },
-          { img: "img/lunaria-3.jpg", caption: "Última publicación #3", postUrl: "https://www.instagram.com/lunariadeco.ar/" }
-        ]
-      },
-      {
-        nombre: "LILAS MARIAS",
-        tema: "Accesorios y Asesoramiento en Colorimetría e Imagen",
-        responsable: "Clari y Justi",
-        suda: "Jugadora SUB18A",
-        deporte: "Voley",
-        presencial: true,
-        url: "https://www.instagram.com/lilas.marias/",
-        handle: "@lilas.marias",
-        logo: "img/lilasmarias.png",
-        ultimas3: [
-          { img: "img/lilas-1.jpg", caption: "Última publicación #1", postUrl: "https://www.instagram.com/lilas.marias/" },
-          { img: "img/lilas-2.jpg", caption: "Última publicación #2", postUrl: "https://www.instagram.com/lilas.marias/" },
-          { img: "img/lilas-3.jpg", caption: "Última publicación #3", postUrl: "https://www.instagram.com/lilas.marias/" }
-        ]
-      },
-      {
-        nombre: "MZ NUTRICION",
-        tema: "Nutrición Deportiva y Antropometria ISAK",
-        responsable: "Martina",
-        suda: "Entrenadora MINI, SUB12A y SUB13A",
-        deporte: "Voley",
-        presencial: true,
-        url: "https://www.instagram.com/emezeta.nutricion/",
-        handle: "@emezeta.nutricion",
-        logo: "img/mznutricion.png",
-        ultimas3: [
-          { img: "img/mz-1.jpg", caption: "Última publicación #1", postUrl: "https://www.instagram.com/emezeta.nutricion/" },
-          { img: "img/mz-2.jpg", caption: "Última publicación #2", postUrl: "https://www.instagram.com/emezeta.nutricion/" },
-          { img: "img/mz-3.jpg", caption: "Última publicación #3", postUrl: "https://www.instagram.com/emezeta.nutricion/" }
-        ]
-      },
-      {
-        nombre: "CUQUITA",
-        tema: "Indumentaria Deportiva para niñxs",
-        responsable: "Rocio",
-        suda: "SubCo Patín",
-        deporte: "Patín",
-        presencial: true,
-        url: "https://www.instagram.com/cuquitasport?jplx=dDhscGhpZWJpODh6",
-        handle: "@cuquitasport",
-        logo: "img/cuquita.png",
-        ultimas3: [
-          { img: "img/cuquita-1.jpg", caption: "Última publicación #1", postUrl: "https://www.instagram.com/cuquitasport?jplx=dDhscGhpZWJpODh6" },
-          { img: "img/cuquita-2.jpg", caption: "Última publicación #2", postUrl: "https://www.instagram.com/cuquitasport?jplx=dDhscGhpZWJpODh6" },
-          { img: "img/cuquita-3.jpg", caption: "Última publicación #3", postUrl: "https://www.instagram.com/cuquitasport?jplx=dDhscGhpZWJpODh6" }
-        ]
-      },
-      {
-        nombre: "SOMOS ARTEMISSA",
-        tema: "Fragancias y Glosses",
-        responsable: "Delfi y Ari",
-        suda: "Jugadora SUB16A",
-        deporte: "Voley",
-        presencial: true,
-        url: "https://www.instagram.com/somosartemissa/",
-        handle: "@somosartemissa",
-        logo: "img/artemissa.png",
-        ultimas3: [
-          { img: "img/artemissa-1.jpg", caption: "Última publicación #1", postUrl: "https://www.instagram.com/somosartemissa/" },
-          { img: "img/artemissa-2.jpg", caption: "Última publicación #2", postUrl: "https://www.instagram.com/somosartemissa/" },
-          { img: "img/artemissa-3.jpg", caption: "Última publicación #3", postUrl: "https://www.instagram.com/somosartemissa/" }
-        ]
-      },
-      {
-        nombre: "LC",
-        tema: "Estética",
-        responsable: "Leila",
-        suda: "Jugadora SUB21A",
-        deporte: "Voley",
-        presencial: true,
-        url: "https://www.instagram.com/estetica_lc/",
-        handle: "@estetica_lc",
-        logo: "img/estelicalc.png",
-        ultimas3: [
-          { img: "img/lc-1.jpg", caption: "Última publicación #1", postUrl: "https://www.instagram.com/estetica_lc/" },
-          { img: "img/lc-2.jpg", caption: "Última publicación #2", postUrl: "https://www.instagram.com/estetica_lc/" },
-          { img: "img/lc-3.jpg", caption: "Última publicación #3", postUrl: "https://www.instagram.com/estetica_lc/" }
-        ]
-      },
-      {
-        nombre: "TIZEMA",
-        tema: "Diseños Personalizados",
-        responsable: "Yani",
-        suda: "Mama de Jugadora SUB12A",
-        deporte: "Voley",
-        presencial: true,
-        url: "https://www.instagram.com/tizemapersonalizados",
-        handle: "@tizemapersonalizados",
-        logo: "img/TIZEMA.png",
-        ultimas3: [
-          { img: "img/tizema-1.jpg", caption: "Última publicación #1", postUrl: "https://www.instagram.com/tizemapersonalizados" },
-          { img: "img/tizema-2.jpg", caption: "Última publicación #2", postUrl: "https://www.instagram.com/tizemapersonalizados" },
-          { img: "img/tizema-3.jpg", caption: "Última publicación #3", postUrl: "https://www.instagram.com/tizemapersonalizados" }
-        ]
-      },
-      {
-        nombre: "SOY GABITA ESSEN",
-        tema: "Essen",
-        responsable: "Gabita",
-        suda: "Mamá de Jugadora",
-        deporte: "Voley",
-        presencial: true,
-        url: "https://www.instagram.com/soygabita.essen?cnvx=MXZ4emR2cG13Z2hmMA%3D%3D&utm_source=qr",
-        handle: "@soygabita.essen",
-        logo: "img/SOYGABITAESSEN.png",
-        ultimas3: [
-          { img: "img/gabita-1.jpg", caption: "Última publicación #1", postUrl: "https://www.instagram.com/soygabita.essen?cnvx=MXZ4emR2cG13Z2hmMA%3D%3D&utm_source=qr" },
-          { img: "img/gabita-2.jpg", caption: "Última publicación #2", postUrl: "https://www.instagram.com/soygabita.essen?cnvx=MXZ4emR2cG13Z2hmMA%3D%3D&utm_source=qr" },
-          { img: "img/gabita-3.jpg", caption: "Última publicación #3", postUrl: "https://www.instagram.com/soygabita.essen?cnvx=MXZ4emR2cG13Z2hmMA%3D%3D&utm_source=qr" }
-        ]
-      },
-      {
-        nombre: "ECLATSHOES",
-        tema: "Calzado",
-        responsable: "Cintia",
-        suda: "Mamá de Jugadora SUB16A",
-        deporte: "Voley",
-        presencial: true,
-        url: "https://www.instagram.com/eclatshoes_?knvt=cHpoeTNtcjRtbDM0",
-        handle: "@eclatshoes_",
-        logo: "img/ECLAT.png",
-        ultimas3: [
-          { img: "img/eclat-1.jpg", caption: "Última publicación #1", postUrl: "https://www.instagram.com/eclatshoes_?knvt=cHpoeTNtcjRtbDM0" },
-          { img: "img/eclat-2.jpg", caption: "Última publicación #2", postUrl: "https://www.instagram.com/eclatshoes_?knvt=cHpoeTNtcjRtbDM0" },
-          { img: "img/eclat-3.jpg", caption: "Última publicación #3", postUrl: "https://www.instagram.com/eclatshoes_?knvt=cHpoeTNtcjRtbDM0" }
-        ]
-      },
-      {
-        nombre: "COMO ANTES",
-        tema: "Escabeches y Mermeladas",
-        responsable: "Juan y Marcelo",
-        suda: "Papas Jugadora SUB13A",
-        deporte: "Voley",
-        presencial: true,
-        url: "https://www.instagram.com/comoantes115?cnvx=bzhhMXU5cjA5MGFh",
-        handle: "@comoantes115",
-        logo: "img/comoantes.png",
-        ultimas3: [
-          { img: "img/comoantes-1.jpg", caption: "Última publicación #1", postUrl: "https://www.instagram.com/comoantes115?cnvx=bzhhMXU5cjA5MGFh" },
-          { img: "img/comoantes-2.jpg", caption: "Última publicación #2", postUrl: "https://www.instagram.com/comoantes115?cnvx=bzhhMXU5cjA5MGFh" },
-          { img: "img/comoantes-3.jpg", caption: "Última publicación #3", postUrl: "https://www.instagram.com/comoantes115?cnvx=bzhhMXU5cjA5MGFh" }
-        ]
-      },
-      {
-        nombre: "RINCON DE CUENTOS",
-        tema: "Cuentos",
-        responsable: "Rocio",
-        suda: "Mama Jugadora SUB12A",
-        deporte: "Voley",
-        presencial: true,
-        url: "https://www.instagram.com/rincondecuentos2020?evlk=MTA2Ymh4NGM2eXR4ag==",
-        handle: "@rincondecuentos2020",
-        logo: "img/rincondecuentos.png",
-        ultimas3: [
-          { img: "img/cuentos-1.jpg", caption: "Última publicación #1", postUrl: "https://www.instagram.com/rincondecuentos2020?evlk=MTA2Ymh4NGM2eXR4ag==" },
-          { img: "img/cuentos-2.jpg", caption: "Última publicación #2", postUrl: "https://www.instagram.com/rincondecuentos2020?evlk=MTA2Ymh4NGM2eXR4ag==" },
-          { img: "img/cuentos-3.jpg", caption: "Última publicación #3", postUrl: "https://www.instagram.com/rincondecuentos2020?evlk=MTA2Ymh4NGM2eXR4ag==" }
-        ]
-      },
-      {
-        nombre: "PALTIN PALTA",
-        tema: "Todo sobre Paltas",
-        responsable: "Albi y Estefi",
-        suda: "CD SUDA",
-        deporte: "Voley",
-        presencial: true,
-        url: "https://drive.google.com/file/d/1CPr6AA93JMJRs2u7Yeh80fAepSAhSys6/view?usp=drive_link",
-        handle: "Ver catálogo (Drive)",
-        logo: "img/paltin palta.png",
-        ultimas3: [
-          { img: "img/paltin-1.jpg", caption: "Publicación / Novedad #1", postUrl: "https://drive.google.com/file/d/1CPr6AA93JMJRs2u7Yeh80fAepSAhSys6/view?usp=drive_link" },
-          { img: "img/paltin-2.jpg", caption: "Publicación / Novedad #2", postUrl: "https://drive.google.com/file/d/1CPr6AA93JMJRs2u7Yeh80fAepSAhSys6/view?usp=drive_link" },
-          { img: "img/paltin-3.jpg", caption: "Publicación / Novedad #3", postUrl: "https://drive.google.com/file/d/1CPr6AA93JMJRs2u7Yeh80fAepSAhSys6/view?usp=drive_link" }
-        ]
-      },
-      {
-        nombre: "LIVING KIDS GONNET",
-        tema: "Alquiler de livings",
-        responsable: "Euge",
-        suda: "Mamá de Jugadora SUB18A",
-        deporte: "Voley",
-        presencial: true,
-        url: "https://www.instagram.com/livingkidsgonnet?dmpr=MTNqbHd0MTUxMGRrMA%3D%3D",
-        handle: "@livingkidsgonnet",
-        logo: "img/livingkids.png",
-        ultimas3: [
-          { img: "img/livingkids-1.jpg", caption: "Última publicación #1", postUrl: "https://www.instagram.com/livingkidsgonnet?dmpr=MTNqbHd0MTUxMGRrMA%3D%3D" },
-          { img: "img/livingkids-2.jpg", caption: "Última publicación #2", postUrl: "https://www.instagram.com/livingkidsgonnet?dmpr=MTNqbHd0MTUxMGRrMA%3D%3D" },
-          { img: "img/livingkids-3.jpg", caption: "Última publicación #3", postUrl: "https://www.instagram.com/livingkidsgonnet?dmpr=MTNqbHd0MTUxMGRrMA%3D%3D" }
-        ]
-      },
-      {
-        nombre: "KUKIS",
-        tema: "Cookies",
-        responsable: "Nyla",
-        suda: "Jugadora SUB16A",
-        deporte: "Voley",
-        presencial: true,
-        url: "https://www.instagram.com/cookieslaplata__?bqrl=MTJpYWxsbW9rNGF2bw%3D%3D&utm_source=qr",
-        handle: "@cookieslaplata__",
-        logo: "img/KUKIS.png",
-        ultimas3: [
-          { img: "img/kukis-1.jpg", caption: "Última publicación #1", postUrl: "https://www.instagram.com/cookieslaplata__?bqrl=MTJpYWxsbW9rNGF2bw%3D%3D&utm_source=qr" },
-          { img: "img/kukis-2.jpg", caption: "Última publicación #2", postUrl: "https://www.instagram.com/cookieslaplata__?bqrl=MTJpYWxsbW9rNGF2bw%3D%3D&utm_source=qr" },
-          { img: "img/kukis-3.jpg", caption: "Última publicación #3", postUrl: "https://www.instagram.com/cookieslaplata__?bqrl=MTJpYWxsbW9rNGF2bw%3D%3D&utm_source=qr" }
-        ]
-      },
-      {
-        nombre: "ABRIGOS DE SOL",
-        tema: "Abrigos de Hilo y Accesorios",
-        responsable: "Soledad",
-        suda: "Mama Jugadora SUB16A",
-        deporte: "Voley",
-        presencial: true,
-        url: "https://www.instagram.com/abrigosdesol?bqrl=aGhjcjR2dDM3NTl6",
-        handle: "@abrigosdesol",
-        logo: "img/ABRIGOSDESOL.png",
-        ultimas3: [
-          { img: "img/abrigos-1.jpg", caption: "Última publicación #1", postUrl: "https://www.instagram.com/abrigosdesol?bqrl=aGhjcjR2dDM3NTl6" },
-          { img: "img/abrigos-2.jpg", caption: "Última publicación #2", postUrl: "https://www.instagram.com/abrigosdesol?bqrl=aGhjcjR2dDM3NTl6" },
-          { img: "img/abrigos-3.jpg", caption: "Última publicación #3", postUrl: "https://www.instagram.com/abrigosdesol?bqrl=aGhjcjR2dDM3NTl6" }
-        ]
-      },
-      {
-        nombre: "ANITA HILOS",
-        tema: "Hilos y Costura",
-        responsable: "Ana",
-        suda: "Mama Jugadora SUB16B",
-        deporte: "Voley",
-        presencial: true,
-        url: "https://www.instagram.com/anitahilos?jplx=cTVmcjcyc3U5ZXhm&utm_source=qr",
-        handle: "@ANITAHILOS",
-        logo: "img/ANITAHILOS.png",
-        ultimas3: [
-          { img: "img/anita-1.jpg", caption: "Última publicación #1", postUrl: "https://www.instagram.com/anitahilos?jplx=cTVmcjcyc3U5ZXhm&utm_source=qr" },
-          { img: "img/anita-2.jpg", caption: "Última publicación #2", postUrl: "https://www.instagram.com/anitahilos?jplx=cTVmcjcyc3U5ZXhm&utm_source=qr" },
-          { img: "img/anita-3.jpg", caption: "Última publicación #3", postUrl: "https://www.instagram.com/anitahilos?jplx=cTVmcjcyc3U5ZXhm&utm_source=qr" }
-        ]
-      },
-      {
-        nombre: "VITA",
-        tema: "Indumentaria",
-        responsable: "Carla",
-        suda: "Mama Jugadora MINI",
-        deporte: "Voley",
-        presencial: true,
-        url: "https://www.instagram.com/ind.vitaok?lqvp=MWN3Ynk2eXp4a3l3ZQ%3D%3D&utm_source=qr",
-        handle: "@ind.vitaok",
-        logo: "img/VITA.png",
-        ultimas3: [
-          { img: "img/vita-1.jpg", caption: "Última publicación #1", postUrl: "https://www.instagram.com/ind.vitaok?lqvp=MWN3Ynk2eXp4a3l3ZQ%3D%3D&utm_source=qr" },
-          { img: "img/vita-2.jpg", caption: "Última publicación #2", postUrl: "https://www.instagram.com/ind.vitaok?lqvp=MWN3Ynk2eXp4a3l3ZQ%3D%3D&utm_source=qr" },
-          { img: "img/vita-3.jpg", caption: "Última publicación #3", postUrl: "https://www.instagram.com/ind.vitaok?lqvp=MWN3Ynk2eXp4a3l3ZQ%3D%3D&utm_source=qr" }
-        ]
-      },
-      {
-        nombre: "LAS CHULAS",
-        tema: "Indumentaria",
-        responsable: "Romina",
-        suda: "Mama Jugadora SUB14A",
-        deporte: "Voley y Patín",
-        presencial: true,
-        url: "https://www.instagram.com/laschulasweb?lqvp=MTEyZ3oyYjJiNXhpOQ==",
-        handle: "@laschulasweb",
-        logo: "img/LASCHULAS.png",
-        ultimas3: [
-          { img: "img/laschulas-1.jpg", caption: "Última publicación #1", postUrl: "https://www.instagram.com/laschulasweb?lqvp=MTEyZ3oyYjJiNXhpOQ==" },
-          { img: "img/laschulas-2.jpg", caption: "Última publicación #2", postUrl: "https://www.instagram.com/laschulasweb?lqvp=MTEyZ3oyYjJiNXhpOQ==" },
-          { img: "img/laschulas-3.jpg", caption: "Última publicación #3", postUrl: "https://www.instagram.com/laschulasweb?lqvp=MTEyZ3oyYjJiNXhpOQ==" }
-        ]
-      },
-      {
-        nombre: "TATETIPI",
-        tema: "Alquiler de Carpas para eventos",
-        responsable: "Dario",
-        suda: "Papa Jugadora Voley MINI",
-        deporte: "Voley y Staff del Club",
-        presencial: true,
-        url: "https://www.instagram.com/tatetipi/",
-        handle: "@tatetipi",
-        logo: "img/TATETIPI.png",
-        ultimas3: [
-          { img: "img/tatetipi-1.jpg", caption: "Última publicación #1", postUrl: "https://www.instagram.com/tatetipi/" },
-          { img: "img/tatetipi-2.jpg", caption: "Última publicación #2", postUrl: "https://www.instagram.com/tatetipi/" },
-          { img: "img/tatetipi-3.jpg", caption: "Última publicación #3", postUrl: "https://www.instagram.com/tatetipi/" }
-        ]
-      },
-      {
-        nombre: "CB",
-        tema: "Creaciones en Telas",
-        responsable: "Carolina",
-        suda: "SubCo Patín",
-        deporte: "Patín",
-        presencial: true,
-        url: "https://www.instagram.com/cb.creacionesentela?bqrl=aHQ4M2htYmtrYjFu",
-        handle: "@cb.creacionesentela",
-        logo: "img/cb.png",
-        ultimas3: [
-          { img: "img/cb-1.jpg", caption: "Última publicación #1", postUrl: "https://www.instagram.com/cb.creacionesentela?bqrl=aHQ4M2htYmtrYjFu" },
-          { img: "img/cb-2.jpg", caption: "Última publicación #2", postUrl: "https://www.instagram.com/cb.creacionesentela?bqrl=aHQ4M2htYmtrYjFu" },
-          { img: "img/cb-3.jpg", caption: "Última publicación #3", postUrl: "https://www.instagram.com/cb.creacionesentela?bqrl=aHQ4M2htYmtrYjFu" }
-        ]
-      },
-      {
-        nombre: "LAZO 3D",
-        tema: "Impresiones en 3D",
-        responsable: "Aldana",
-        suda: "CD SUDA",
-        deporte: "Patín",
-        presencial: true,
-        url: "https://www.instagram.com/lazo3d.impresiones?dmpr=MWhkdmd4NmxmOHMxbg==",
-        handle: "@lazo3d.impresiones",
-        logo: "img/Lazo 3D.png",
-        ultimas3: [
-          { img: "img/lazo3d-1.jpg", caption: "Última publicación #1", postUrl: "https://www.instagram.com/lazo3d.impresiones?dmpr=MWhkdmd4NmxmOHMxbg==" },
-          { img: "img/lazo3d-2.jpg", caption: "Última publicación #2", postUrl: "https://www.instagram.com/lazo3d.impresiones?dmpr=MWhkdmd4NmxmOHMxbg==" },
-          { img: "img/lazo3d-3.jpg", caption: "Última publicación #3", postUrl: "https://www.instagram.com/lazo3d.impresiones?dmpr=MWhkdmd4NmxmOHMxbg==" }
-        ]
-      },
-      {
-        nombre: "TAPICERIA GOYO",
-        tema: "Tapiceria",
-        responsable: "Goyo",
-        suda: "Papa Jugadora SUB18A",
-        deporte: "Voley",
-        presencial: true,
-        url: "https://www.instagram.com/tapiceriagoyo?bqrl=MW5tZzhpcXpnMmVwYg%3D%3D",
-        handle: "@tapiceriagoyo",
-        logo: "img/goyo.png",
-        ultimas3: [
-          { img: "img/goyo-1.jpg", caption: "Última publicación #1", postUrl: "https://www.instagram.com/tapiceriagoyo?bqrl=MW5tZzhpcXpnMmVwYg%3D%3D" },
-          { img: "img/goyo-2.jpg", caption: "Última publicación #2", postUrl: "https://www.instagram.com/tapiceriagoyo?bqrl=MW5tZzhpcXpnMmVwYg%3D%3D" },
-          { img: "img/goyo-3.jpg", caption: "Última publicación #3", postUrl: "https://www.instagram.com/tapiceriagoyo?bqrl=MW5tZzhpcXpnMmVwYg%3D%3D" }
-        ]
-      },
-      {
-        nombre: "DULCE PAU",
-        tema: "Budines y cositas dulces",
-        responsable: "Pau",
-        suda: "Jugadora SUB16A",
-        deporte: "Voley",
-        presencial: true,
-        url: "https://www.instagram.com/emezeta.nutricion/",
-        handle: "@emezeta.nutricion",
-        logo: "img/DulcePau.png",
-        ultimas3: [
-          { img: "img/dulcepau-1.jpg", caption: "Última publicación #1", postUrl: "https://www.instagram.com/emezeta.nutricion/" },
-          { img: "img/dulcepau-2.jpg", caption: "Última publicación #2", postUrl: "https://www.instagram.com/emezeta.nutricion/" },
-          { img: "img/dulcepau-3.jpg", caption: "Última publicación #3", postUrl: "https://www.instagram.com/emezeta.nutricion/" }
-        ]
-      },
-      {
-        nombre: "PEDACITO DE AMOR",
-        tema: "Budines, brownies y cosas dulces",
-        responsable: "Bian",
-        suda: "Jugadora SUB16A",
-        deporte: "Voley",
-        presencial: true,
-        url: "https://www.instagram.com/pedacito.de.amorr?hvrq=MTdsd2ZxOTBxZmYyZA%3D%3D",
-        handle: "@pedacito.de.amorr",
-        logo: "img/pedacitodeamor.png",
-        ultimas3: [
-          { img: "img/pedacito-1.jpg", caption: "Última publicación #1", postUrl: "https://www.instagram.com/pedacito.de.amorr?hvrq=MTdsd2ZxOTBxZmYyZA%3D%3D" },
-          { img: "img/pedacito-2.jpg", caption: "Última publicación #2", postUrl: "https://www.instagram.com/pedacito.de.amorr?hvrq=MTdsd2ZxOTBxZmYyZA%3D%3D" },
-          { img: "img/pedacito-3.jpg", caption: "Última publicación #3", postUrl: "https://www.instagram.com/pedacito.de.amorr?hvrq=MTdsd2ZxOTBxZmYyZA%3D%3D" }
-        ]
-      },
-      {
-        nombre: "CREACIONES RARTT",
-        tema: "Objetos",
-        responsable: "Regina",
-        suda: "Mama Jugadora 1ERA B",
-        deporte: "Voley",
-        presencial: true,
-        url: "https://www.instagram.com/creacionesrartt?utm_source=qr&fqnt=ZXo5YmU0NzN5dng%3D",
-        handle: "@creacionesrartt",
-        logo: "img/creacionesrartt.png",
-        ultimas3: [
-          { img: "img/rartt-1.jpg", caption: "Última publicación #1", postUrl: "https://www.instagram.com/creacionesrartt?utm_source=qr&fqnt=ZXo5YmU0NzN5dng%3D" },
-          { img: "img/rartt-2.jpg", caption: "Última publicación #2", postUrl: "https://www.instagram.com/creacionesrartt?utm_source=qr&fqnt=ZXo5YmU0NzN5dng%3D" },
-          { img: "img/rartt-3.jpg", caption: "Última publicación #3", postUrl: "https://www.instagram.com/creacionesrartt?utm_source=qr&fqnt=ZXo5YmU0NzN5dng%3D" }
-        ]
-      },
-      {
-        nombre: "VLY",
-        tema: "Indumentaria Deportiva",
-        responsable: "Sil, Ale, Luli y Estefi",
-        suda: "Mamas SUB16A y SUB18A",
-        deporte: "Voley",
-        presencial: true,
-        url: "https://www.instagram.com/vly.volleywear/",
-        handle: "@vly.volleywear",
-        logo: "img/VLY.png",
-        ultimas3: [
-          { img: "img/vly-1.jpg", caption: "Última publicación #1", postUrl: "https://www.instagram.com/vly.volleywear/" },
-          { img: "img/vly-2.jpg", caption: "Última publicación #2", postUrl: "https://www.instagram.com/vly.volleywear/" },
-          { img: "img/vly-3.jpg", caption: "Última publicación #3", postUrl: "https://www.instagram.com/vly.volleywear/" }
-        ]
-      },
-      {
-        nombre: "LUMINARES",
-        tema: "Espacio Holístico",
-        responsable: "Bárbara",
-        suda: "Mama Jugadora SUB12A",
-        deporte: "Voley",
-        presencial: true,
-        url: "https://www.instagram.com/luminares.espacioholistico/",
-        handle: "@luminares.espacioholistico",
-        logo: "img/luminares.png",
-        ultimas3: [
-          { img: "img/luminares-1.jpg", caption: "Última publicación #1", postUrl: "https://www.instagram.com/luminares.espacioholistico/" },
-          { img: "img/luminares-2.jpg", caption: "Última publicación #2", postUrl: "https://www.instagram.com/luminares.espacioholistico/" },
-          { img: "img/luminares-3.jpg", caption: "Última publicación #3", postUrl: "https://www.instagram.com/luminares.espacioholistico/" }
-        ]
-      },
-      {
-        nombre: "C&G",
-        tema: "Cande y Guada Diseño en cada detalle",
-        responsable: "Guada y Cande",
-        suda: "Jugadora SUB21A",
-        deporte: "Voley",
-        presencial: true,
-        url: "https://wa.me/5492215066227?s=p",
-        handle: "WhatsApp · 221 506 6227",
-        logo: "img/cyg.png",
-        ultimas3: [
-          { img: "img/cyg-1.jpg", caption: "Última publicación #1", postUrl: "https://wa.me/5492215066227?s=p" },
-          { img: "img/cyg-2.jpg", caption: "Última publicación #2", postUrl: "https://wa.me/5492215066227?s=p" },
-          { img: "img/cyg-3.jpg", caption: "Última publicación #3", postUrl: "https://wa.me/5492215066227?s=p" }
-        ]
-      },
-      {
-        nombre: "ASTÉRIE",
-        tema: "Bikinis y Mallas",
-        responsable: "Mia",
-        suda: "Jugadora SUB21A",
-        deporte: "Voley",
-        presencial: true,
-        url: "https://www.instagram.com/byasterie_?bqrl=YWdiNW9jOGJybGd4",
-        handle: "@byasterie_",
-        logo: "img/asterie.png",
-        ultimas3: [
-          { img: "img/lc-1.jpg", caption: "Última publicación #1", postUrl: "https://www.instagram.com/estetica_lc/" },
-          { img: "img/lc-2.jpg", caption: "Última publicación #2", postUrl: "https://www.instagram.com/estetica_lc/" },
-          { img: "img/lc-3.jpg", caption: "Última publicación #3", postUrl: "https://www.instagram.com/estetica_lc/" }
-        ]
-      },
-      {
-        nombre: "ZAGUERO CENTRAL",
-        tema: "Camisetas Deprotivas",
-        responsable: "Luciano",
-        suda: "Pareja Entrenadora SUB16A",
-        deporte: "Voley",
-        presencial: true,
-        url: "https://www.instagram.com/zaguero.central?cnvx=MWQ5YXB4Z2FiYWMyMw%3D%3D",
-        handle: "@zaguero.central",
-        logo: "img/zaguero.png",
-        ultimas3: [
-          { img: "img/lc-1.jpg", caption: "Última publicación #1", postUrl: "https://www.instagram.com/estetica_lc/" },
-          { img: "img/lc-2.jpg", caption: "Última publicación #2", postUrl: "https://www.instagram.com/estetica_lc/" },
-          { img: "img/lc-3.jpg", caption: "Última publicación #3", postUrl: "https://www.instagram.com/estetica_lc/" }
-        ]
-      },
-    ];
+  const emprendimientos = [
+    {
+      nombre: "LO GARCIA",
+      tema: "Cerámica, Accesorios y más",
+      responsable: "Lore",
+      suda: "Mamá de Jugadora SUB13A",
+      deporte: "Voley",
+      presencial: true,
+      url: "https://www.instagram.com/lg_logarcia/",
+      handle: "@lg_logarcia",
+      logo: "img/lodegarcia.png",
+      productos: [
+        "img/productos/ldg1.png",
+        "img/productos/ldg2.png"
+      ]
+    },
+    {
+      nombre: "TITINO",
+      tema: "Repostería",
+      responsable: "Mercedes",
+      suda: "Mama de Jugadora SUB13A",
+      deporte: "Voley",
+      presencial: true,
+      url: "https://www.instagram.com/dolci_titino_?lqvp=MWZ2ZjQ2cmppcG5uMA==",
+      handle: "@dolci_titino_",
+      logo: "img/titino.png",
+      productos: [
+        "img/productos/titino1.png",
+        "img/productos/titino2.png"
+      ]
+    },
+    {
+      nombre: "LUNARIA DECO",
+      tema: "Deco y piezas en yeso",
+      responsable: "Guillermina",
+      suda: "Entrenadora SUB14A, SUB16A y SUB18A",
+      deporte: "Voley",
+      presencial: true,
+      url: "https://www.instagram.com/lunariadeco.ar/",
+      handle: "@lunariadeco.ar",
+      logo: "img/lunariadeco.png",
+      productos: [
+        "img/productos/lunaria1.png",
+        "img/productos/lunaria2.png"
+      ]
+    },
+    {
+      nombre: "LILAS MARIAS",
+      tema: "Accesorios y Asesoramiento en Colorimetría e Imagen",
+      responsable: "Clari y Justi",
+      suda: "Jugadora SUB18A",
+      deporte: "Voley",
+      presencial: true,
+      url: "https://www.instagram.com/lilas.marias/",
+      handle: "@lilas.marias",
+      logo: "img/lilasmarias.png",
+      productos: [
+        "img/productos/lilas1.png",
+        "img/productos/lilas2.png"
+      ]
+    },
+    {
+      nombre: "MZ NUTRICION",
+      tema: "Nutrición Deportiva y Antropometria ISAK",
+      responsable: "Martina",
+      suda: "Entrenadora MINI, SUB12A y SUB13A",
+      deporte: "Voley",
+      presencial: true,
+      url: "https://www.instagram.com/emezeta.nutricion/",
+      handle: "@emezeta.nutricion",
+      logo: "img/mznutricion.png",
+      productos: [
+        "img/productos/mz1.png",
+        "img/productos/mz2.png"
+      ]
+    },
+    {
+      nombre: "CUQUITA",
+      tema: "Indumentaria Deportiva para niñxs",
+      responsable: "Rocio",
+      suda: "SubCo Patín",
+      deporte: "Patín",
+      presencial: true,
+      url: "https://www.instagram.com/cuquitasport?jplx=dDhscGhpZWJpODh6",
+      handle: "@cuquitasport",
+      logo: "img/cuquita.png",
+      productos: [
+        "img/productos/cuquita1.png",
+        "img/productos/cuquita2.png"
+      ]
+    },
+    {
+      nombre: "SOMOS ARTEMISSA",
+      tema: "Fragancias y Glosses",
+      responsable: "Delfi y Ari",
+      suda: "Jugadora SUB16A",
+      deporte: "Voley",
+      presencial: true,
+      url: "https://www.instagram.com/somosartemissa/",
+      handle: "@somosartemissa",
+      logo: "img/artemissa.png",
+      productos: [
+        "img/productos/artemissa1.png",
+        "img/productos/artemissa2.png"
+      ]
+    },
+    {
+      nombre: "LC",
+      tema: "Estética",
+      responsable: "Leila",
+      suda: "Jugadora SUB21A",
+      deporte: "Voley",
+      presencial: true,
+      url: "https://www.instagram.com/estetica_lc/",
+      handle: "@estetica_lc",
+      logo: "img/estelicalc.png",
+      productos: [
+        "img/productos/lc1.png",
+        "img/productos/lc2.png"
+      ]
+    },
+    {
+      nombre: "TIZEMA",
+      tema: "Diseños Personalizados",
+      responsable: "Yani",
+      suda: "Mama de Jugadora SUB12A",
+      deporte: "Voley",
+      presencial: true,
+      url: "https://www.instagram.com/tizemapersonalizados",
+      handle: "@tizemapersonalizados",
+      logo: "img/TIZEMA.png",
+      productos: [
+        "img/productos/tizema1.png",
+        "img/productos/tizema2.png"
+      ]
+    },
+    {
+      nombre: "SOY GABITA ESSEN",
+      tema: "Essen",
+      responsable: "Gabita",
+      suda: "Mamá de Jugadora",
+      deporte: "Voley",
+      presencial: true,
+      url: "https://www.instagram.com/soygabita.essen?cnvx=MXZ4emR2cG13Z2hmMA%3D%3D&utm_source=qr",
+      handle: "@soygabita.essen",
+      logo: "img/SOYGABITAESSEN.png",
+      productos: [
+        "img/productos/gabita1.png",
+        "img/productos/gabita2.png"
+      ]
+    },
+    {
+      nombre: "ECLATSHOES",
+      tema: "Calzado",
+      responsable: "Cintia",
+      suda: "Mamá de Jugadora SUB16A",
+      deporte: "Voley",
+      presencial: true,
+      url: "https://www.instagram.com/eclatshoes_?knvt=cHpoeTNtcjRtbDM0",
+      handle: "@eclatshoes_",
+      logo: "img/ECLAT.png",
+      productos: [
+        "img/productos/eclat1.png",
+        "img/productos/eclat2.png"
+      ]
+    },
+    {
+      nombre: "COMO ANTES",
+      tema: "Escabeches y Mermeladas",
+      responsable: "Juan y Marcelo",
+      suda: "Papas Jugadora SUB13A",
+      deporte: "Voley",
+      presencial: true,
+      url: "https://www.instagram.com/comoantes115?cnvx=bzhhMXU5cjA5MGFh",
+      handle: "@comoantes115",
+      logo: "img/comoantes.png",
+      productos: [
+        "img/productos/comoantes1.png",
+        "img/productos/comoantes2.png"
+      ]
+    },
+    {
+      nombre: "RINCON DE CUENTOS",
+      tema: "Cuentos",
+      responsable: "Rocio",
+      suda: "Mama Jugadora SUB12A",
+      deporte: "Voley",
+      presencial: true,
+      url: "https://www.instagram.com/rincondecuentos2020?evlk=MTA2Ymh4NGM2eXR4ag==",
+      handle: "@rincondecuentos2020",
+      logo: "img/rincondecuentos.png",
+      productos: [
+        "img/productos/cuentos1.png",
+        "img/productos/cuentos2.png"
+      ]
+    },
+    {
+      nombre: "PALTIN PALTA",
+      tema: "Todo sobre Paltas",
+      responsable: "Albi y Estefi",
+      suda: "CD SUDA",
+      deporte: "Voley",
+      presencial: true,
+      url: "https://drive.google.com/file/d/1CPr6AA93JMJRs2u7Yeh80fAepSAhSys6/view?usp=drive_link",
+      handle: "Ver catálogo (Drive)",
+      logo: "img/paltin palta.png",
+      productos: [
+        "img/productos/paltin1.png",
+        "img/productos/paltin2.png"
+      ]
+    },
+    {
+      nombre: "LIVING KIDS GONNET",
+      tema: "Alquiler de livings",
+      responsable: "Euge",
+      suda: "Mamá de Jugadora SUB18A",
+      deporte: "Voley",
+      presencial: true,
+      url: "https://www.instagram.com/livingkidsgonnet?dmpr=MTNqbHd0MTUxMGRrMA%3D%3D",
+      handle: "@livingkidsgonnet",
+      logo: "img/livingkids.png",
+      productos: [
+        "img/productos/livingkids1.png",
+        "img/productos/livingkids2.png"
+      ]
+    },
+    {
+      nombre: "KUKIS",
+      tema: "Cookies",
+      responsable: "Nyla",
+      suda: "Jugadora SUB16A",
+      deporte: "Voley",
+      presencial: true,
+      url: "https://www.instagram.com/cookieslaplata__?bqrl=MTJpYWxsbW9rNGF2bw%3D%3D&utm_source=qr",
+      handle: "@cookieslaplata__",
+      logo: "img/KUKIS.png",
+      productos: [
+        "img/productos/kukis1.png",
+        "img/productos/kukis2.png"
+      ]
+    },
+    {
+      nombre: "ABRIGOS DE SOL",
+      tema: "Abrigos de Hilo y Accesorios",
+      responsable: "Soledad",
+      suda: "Mama Jugadora SUB16A",
+      deporte: "Voley",
+      presencial: true,
+      url: "https://www.instagram.com/abrigosdesol?bqrl=aGhjcjR2dDM3NTl6",
+      handle: "@abrigosdesol",
+      logo: "img/ABRIGOSDESOL.png",
+      productos: [
+        "img/productos/abrigos1.png",
+        "img/productos/abrigos2.png"
+      ]
+    },
+    {
+      nombre: "ANITA HILOS",
+      tema: "Hilos y Costura",
+      responsable: "Ana",
+      suda: "Mama Jugadora SUB16B",
+      deporte: "Voley",
+      presencial: true,
+      url: "https://www.instagram.com/anitahilos?jplx=cTVmcjcyc3U5ZXhm&utm_source=qr",
+      handle: "@ANITAHILOS",
+      logo: "img/ANITAHILOS.png",
+      productos: [
+        "img/productos/anita1.png",
+        "img/productos/anita2.png"
+      ]
+    },
+    {
+      nombre: "VITA",
+      tema: "Indumentaria",
+      responsable: "Carla",
+      suda: "Mama Jugadora MINI",
+      deporte: "Voley",
+      presencial: true,
+      url: "https://www.instagram.com/ind.vitaok?lqvp=MWN3Ynk2eXp4a3l3ZQ%3D%3D&utm_source=qr",
+      handle: "@ind.vitaok",
+      logo: "img/VITA.png",
+      productos: [
+        "img/productos/vita1.png",
+        "img/productos/vita2.png"
+      ]
+    },
+    {
+      nombre: "LAS CHULAS",
+      tema: "Indumentaria",
+      responsable: "Romina",
+      suda: "Mama Jugadora SUB14A",
+      deporte: "Voley y Patín",
+      presencial: true,
+      url: "https://www.instagram.com/laschulasweb?lqvp=MTEyZ3oyYjJiNXhpOQ==",
+      handle: "@laschulasweb",
+      logo: "img/LASCHULAS.png",
+      productos: [
+        "img/productos/laschulas1.png",
+        "img/productos/laschulas2.png"
+      ]
+    },
+    {
+      nombre: "TATETIPI",
+      tema: "Alquiler de Carpas para eventos",
+      responsable: "Dario",
+      suda: "Papa Jugadora Voley MINI",
+      deporte: "Voley y Staff del Club",
+      presencial: true,
+      url: "https://www.instagram.com/tatetipi/",
+      handle: "@tatetipi",
+      logo: "img/TATETIPI.png",
+      productos: [
+        "img/productos/tatetipi1.png",
+        "img/productos/tatetipi2.png"
+      ]
+    },
+    {
+      nombre: "CB",
+      tema: "Creaciones en Telas",
+      responsable: "Carolina",
+      suda: "SubCo Patín",
+      deporte: "Patín",
+      presencial: true,
+      url: "https://www.instagram.com/cb.creacionesentela?bqrl=aHQ4M2htYmtrYjFu",
+      handle: "@cb.creacionesentela",
+      logo: "img/cb.png",
+      productos: [
+        "img/productos/cb1.png",
+        "img/productos/cb2.png"
+      ]
+    },
+    {
+      nombre: "LAZO 3D",
+      tema: "Impresiones en 3D",
+      responsable: "Aldana",
+      suda: "CD SUDA",
+      deporte: "Patín",
+      presencial: true,
+      url: "https://www.instagram.com/lazo3d.impresiones?dmpr=MWhkdmd4NmxmOHMxbg==",
+      handle: "@lazo3d.impresiones",
+      logo: "img/Lazo 3D.png",
+      productos: [
+        "img/productos/lazo3d1.png",
+        "img/productos/lazo3d2.png"
+      ]
+    },
+    {
+      nombre: "TAPICERIA GOYO",
+      tema: "Tapiceria",
+      responsable: "Goyo",
+      suda: "Papa Jugadora SUB18A",
+      deporte: "Voley",
+      presencial: true,
+      url: "https://www.instagram.com/tapiceriagoyo?bqrl=MW5tZzhpcXpnMmVwYg%3D%3D",
+      handle: "@tapiceriagoyo",
+      logo: "img/goyo.png",
+      productos: [
+        "img/productos/goyo1.png",
+        "img/productos/goyo2.png"
+      ]
+    },
+    {
+      nombre: "DULCE PAU",
+      tema: "Budines y cositas dulces",
+      responsable: "Pau",
+      suda: "Jugadora SUB16A",
+      deporte: "Voley",
+      presencial: true,
+      url: "https://www.instagram.com/emezeta.nutricion/",
+      handle: "@emezeta.nutricion",
+      logo: "img/DulcePau.png",
+      productos: [
+        "img/productos/dulcepau1.png",
+        "img/productos/dulcepau2.png"
+      ]
+    },
+    {
+      nombre: "PEDACITO DE AMOR",
+      tema: "Budines, brownies y cosas dulces",
+      responsable: "Bian",
+      suda: "Jugadora SUB16A",
+      deporte: "Voley",
+      presencial: true,
+      url: "https://www.instagram.com/pedacito.de.amorr?hvrq=MTdsd2ZxOTBxZmYyZA%3D%3D",
+      handle: "@pedacito.de.amorr",
+      logo: "img/pedacitodeamor.png",
+      productos: [
+        "img/productos/pedacito1.png",
+        "img/productos/pedacito2.png"
+      ]
+    },
+    {
+      nombre: "CREACIONES RARTT",
+      tema: "Objetos",
+      responsable: "Regina",
+      suda: "Mama Jugadora 1ERA B",
+      deporte: "Voley",
+      presencial: true,
+      url: "https://www.instagram.com/creacionesrartt?utm_source=qr&fqnt=ZXo5YmU0NzN5dng%3D",
+      handle: "@creacionesrartt",
+      logo: "img/creacionesrartt.png",
+      productos: [
+        "img/productos/rartt1.png",
+        "img/productos/rartt2.png"
+      ]
+    },
+    {
+      nombre: "VLY",
+      tema: "Indumentaria Deportiva",
+      responsable: "Sil, Ale, Luli y Estefi",
+      suda: "Mamas SUB16A y SUB18A",
+      deporte: "Voley",
+      presencial: true,
+      url: "https://www.instagram.com/vly.volleywear/",
+      handle: "@vly.volleywear",
+      logo: "img/VLY.png",
+      productos: [
+        "img/productos/vly1.png",
+        "img/productos/vly2.png"
+      ]
+    },
+    {
+      nombre: "LUMINARES",
+      tema: "Espacio Holístico",
+      responsable: "Bárbara",
+      suda: "Mama Jugadora SUB12A",
+      deporte: "Voley",
+      presencial: true,
+      url: "https://www.instagram.com/luminares.espacioholistico/",
+      handle: "@luminares.espacioholistico",
+      logo: "img/luminares.png",
+      productos: [
+        "img/productos/luminares1.png",
+        "img/productos/luminares2.png"
+      ]
+    },
+    {
+      nombre: "C&G",
+      tema: "Cande y Guada Diseño en cada detalle",
+      responsable: "Guada y Cande",
+      suda: "Jugadora SUB21A",
+      deporte: "Voley",
+      presencial: true,
+      url: "https://wa.me/5492215066227?s=p",
+      handle: "WhatsApp · 221 506 6227",
+      logo: "img/cyg.png",
+      productos: [
+        "img/productos/cyg1.png",
+        "img/productos/cyg2.png"
+      ]
+    },
+    {
+      nombre: "ASTÉRIE",
+      tema: "Bikinis y Mallas",
+      responsable: "Mia",
+      suda: "Jugadora SUB21A",
+      deporte: "Voley",
+      presencial: true,
+      url: "https://www.instagram.com/byasterie_?bqrl=YWdiNW9jOGJybGd4",
+      handle: "@byasterie_",
+      logo: "img/asterie.png",
+      productos: [
+        "img/productos/asterie1.png",
+        "img/productos/asterie2.png"
+      ]
+    },
+    {
+      nombre: "ZAGUERO CENTRAL",
+      tema: "Camisetas Deportivas",
+      responsable: "Luciano",
+      suda: "Pareja Entrenadora SUB16A",
+      deporte: "Voley",
+      presencial: true,
+      url: "https://www.instagram.com/zaguero.central?cnvx=MWQ5YXB4Z2FiYWMyMw%3D%3D",
+      handle: "@zaguero.central",
+      logo: "img/zaguero.png",
+      productos: [
+        "img/productos/zaguero1.png",
+        "img/productos/zaguero2.png"
+      ]
+    }
+  ];
+
 
     const sectionPresenciales = document.getElementById('sectionPresenciales');
     const sectionNoPresenciales = document.getElementById('sectionNoPresenciales');
