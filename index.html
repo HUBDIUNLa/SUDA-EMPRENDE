@@ -886,92 +886,36 @@
       return `https://api.qrserver.com/v1/create-qr-code/?size=240x240&margin=6&data=${encodeURIComponent(targetUrl)}`;
     }
 
-    function buildMiniCarouselHTML(item, realIdx) {
-      const slides = [
-        {
-          badge: "INSTAGRAM EN VIVO",
-          texto: `Abrir el perfil de ${item.handle} para ver sus últimas publicaciones`,
-          cta: "Ir a Instagram"
-        },
-        {
-          badge: item.presencial ? "EN LA FERIA SUDA" : "EMPRENDEDOR SUDA",
-          texto: `${item.nombre} · ${item.tema}`,
-          cta: "Ver novedades"
-        },
-        {
-          badge: "COMUNIDAD",
-          texto: `${item.responsable} (${item.suda})`,
-          cta: "Abrir enlace"
-        }
-      ];
+    function buildProductosHTML(item) {
+      const fotos = (item.productos || []).slice(0, 2);
+      if (fotos.length === 0) return '';
 
-      const slidesHTML = slides.map((s, sIdx) => `
+      const itemsHTML = fotos.map((src, idx) => `
         <a
           href="${item.url}"
           target="_blank"
           rel="noopener noreferrer"
-          class="mini-slide ${sIdx === 0 ? 'flex' : 'hidden'} w-full h-24 rounded-lg bg-gradient-to-br from-suda-light to-white border border-green-200 hover:border-suda flex-col items-center justify-center text-center px-2.5 transition group"
+          class="aspect-square bg-gray-50 border border-gray-200 rounded-none overflow-hidden block hover:border-suda transition"
+          title="Ver producto ${idx + 1} de ${item.nombre}"
         >
-          <span class="text-[9px] font-mono uppercase tracking-wider text-suda-dark font-bold mb-1">
-            ${s.badge}
-          </span>
-          <span class="text-[11px] font-semibold text-gray-800 leading-tight line-clamp-2">
-            ${s.texto}
-          </span>
-          <span class="mt-1.5 inline-flex items-center gap-1 text-[10px] font-mono font-bold text-suda group-hover:underline">
-            <i class="fa-brands fa-instagram text-pink-600"></i>
-            ${s.cta} ↗
-          </span>
+          <img
+            src="${src}"
+            alt="Producto ${idx + 1} de ${item.nombre}"
+            class="w-full h-full object-cover"
+            loading="lazy"
+            onerror="this.parentElement.style.display='none'"
+          />
         </a>
       `).join('');
 
       return `
-        <div class="no-print mt-3 pt-2.5 border-t border-gray-100" data-carousel="${realIdx}">
-          <div class="flex items-center justify-between mb-1.5">
-            <span class="text-[10px] font-mono uppercase tracking-wider text-gray-500 flex items-center gap-1">
-              <i class="fa-brands fa-instagram text-pink-600"></i>
-              Acceso IG (<span class="slide-counter">1/3</span>)
-            </span>
-            <div class="flex items-center gap-1">
-              <button
-                type="button"
-                onclick="moveSlide(${realIdx}, -1)"
-                class="w-6 h-6 rounded bg-gray-100 hover:bg-suda hover:text-white text-gray-700 text-xs font-bold flex items-center justify-center cursor-pointer transition"
-                title="Anterior"
-              >‹</button>
-              <button
-                type="button"
-                onclick="moveSlide(${realIdx}, 1)"
-                class="w-6 h-6 rounded bg-gray-100 hover:bg-suda hover:text-white text-gray-700 text-xs font-bold flex items-center justify-center cursor-pointer transition"
-                title="Siguiente"
-              >›</button>
-            </div>
-          </div>
-          <div class="slides-container">
-            ${slidesHTML}
+        <div class="no-print mt-3 pt-2.5 border-t border-gray-100">
+          <div class="grid grid-cols-2 gap-2">
+            ${itemsHTML}
           </div>
         </div>
       `;
     }
-
-    window.moveSlide = function (carouselIdx, delta) {
-      const wrapper = document.querySelector(`[data-carousel="${carouselIdx}"]`);
-      if (!wrapper) return;
-      const slides = wrapper.querySelectorAll('.mini-slide');
-      if (slides.length === 0) return;
-
-      const current = slideIndexes[carouselIdx] || 0;
-      const next = (current + delta + slides.length) % slides.length;
-      slideIndexes[carouselIdx] = next;
-
-      slides.forEach((el, i) => {
-        if (i === next) el.classList.remove('hidden');
-        else el.classList.add('hidden');
-      });
-
-      const counter = wrapper.querySelector('.slide-counter');
-      if (counter) counter.textContent = `${next + 1}/${slides.length}`;
-    };
 
     function createCardHTML(item, realIdx) {
       const estadoBadge = item.presencial
@@ -1036,7 +980,7 @@
             </div>
           </div>
 
-          <!-- Enlace de Instagram -->
+          <!-- Enlace -->
           <a
             href="${item.url}"
             target="_blank"
@@ -1062,11 +1006,13 @@
             Descargar PDF stand
           </button>
 
-          <!-- Minicarrusel -->
-          ${buildMiniCarouselHTML(item, realIdx)}
+          <!-- 2 imágenes cuadradas de productos -->
+          ${buildProductosHTML(item)}
         </article>
       `;
     }
+
+ 
 
     function renderCards() {
       const query = searchInput.value.trim().toLowerCase();
